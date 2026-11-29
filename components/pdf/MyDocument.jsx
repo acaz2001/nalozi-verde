@@ -1,6 +1,6 @@
 'use client'
 import React from 'react';
-import { Page, Text, View, Document, StyleSheet } from '@react-pdf/renderer';
+import { Page, Text, View, Document, StyleSheet, Font } from '@react-pdf/renderer';
 import { env } from 'process';
 import { createTw } from "react-pdf-tailwind";
 import PdfTable from './PdfTable'
@@ -16,12 +16,14 @@ const tw = createTw({
 
 const styles = StyleSheet.create({
   page: {
+    fontFamily: 'Roboto',
     padding: 48,
     fontSize: 11,
     lineHeight: 1.6,
     color: '#3f3f46',
   },
   header: {
+    fontFamily: 'Roboto',
     flexDirection: 'row',
     justifyContent: 'space-between',
     borderBottomWidth: 1,
@@ -29,13 +31,16 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   title: {
+    fontFamily: 'Roboto',
     fontSize: 26,
     color: '#18181b',
   },
   paragraph: {
+    fontFamily: 'Roboto',
     marginTop: 20,
   },
   podaciOfirmi: {
+    fontFamily: 'Roboto',
     marginTop: 15,
     display: 'flex',
     flexDirection: 'column',
@@ -46,10 +51,12 @@ const styles = StyleSheet.create({
     borderBottomColor: 'green',
   },
   naslovStranke: {
+    fontFamily: 'Roboto',
     fontSize: 16,
     color: '#18181b',
   },
   podaciOstranci: {
+    fontFamily: 'Roboto',
     marginTop: 15,
     display: 'flex',
     flexDirection: 'row',
@@ -59,6 +66,13 @@ const styles = StyleSheet.create({
     paddingBottom: 16
   }
 });
+
+Font.register({
+  family: 'Roboto',
+  src: 'https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkC3kaWzU.woff2',
+  fontStyle: 'normal',
+  fontWeight: 'normal'
+})
 
  function MyDocument ({nalog}) {
   // nalog je objekat

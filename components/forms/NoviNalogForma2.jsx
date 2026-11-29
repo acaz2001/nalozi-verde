@@ -7,30 +7,27 @@ import {
   Select,
   SelectContent,
   SelectItem,
-
   SelectTrigger,
   SelectValue,
-
 } from "@/components/ui/select"
 import { Input } from "../ui/input"
 import {
   Field,
-
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-
+  FieldContent
 } from "@/components/ui/field"
 import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
-
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { Switch } from '../ui/switch';
 import { DevTool } from "@hookform/devtools";
 import moment from 'moment';
 import { redirect } from 'next/navigation';
@@ -433,6 +430,31 @@ export const NoviNalog2 = ({klijenti} ) => {
             <FieldGroup>
               <Ram izabraniProizvodi={izabraniProizvodi} setIzabraniProizvodi={setIzabraniProizvodi}/>
             </FieldGroup>
+
+            <Controller
+              name="placeno"
+              control={control}
+              render={({ field, fieldState }) => (
+                <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+                  <FieldContent>
+                    <FieldLabel htmlFor="form-rhf-switch-placeno">
+                      Da li je nalog plaćen
+                    </FieldLabel>
+                    <FieldDescription>
+                      Ako je polje čekirano znači da je kupac platio nalog.
+                    </FieldDescription>
+                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  </FieldContent>
+                  <Switch
+                    id="form-rhf-switch-placeno"
+                    name={field.name}
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    aria-invalid={fieldState.invalid}
+                  />
+                </Field>
+              )}
+            />
 
             <h1 className='text-base'>
               Ukupna cena za naplatiti: <span className='text-xl font-medium'>{new Intl.NumberFormat('en-US', {

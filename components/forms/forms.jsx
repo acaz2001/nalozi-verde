@@ -57,19 +57,13 @@ const schemaCreateRam = z.object({
 })
 
 export const schemaCreateCourse = z.object({
-  //title : ime
   ime: z.string().min(3),
   brojTelefona: z.string().min(3),
   stanjeNaloga: z.string().default("nijeUradjen"),
   datum: z.string().default(datum),
-  //chapters : proizvod: z
-  proizvod: z
-
-    // .array(schemaCreateProizvod, { required_error: 'Chapters are required.' }),
-    //.min(1, { message: 'Course must contain atleast one chapter.' }),
-    .array(schemaCreateProizvod),
-  ram: z
-    .array(schemaCreateRam),
+  placeno: z.boolean(),
+  proizvod: z.array(schemaCreateProizvod),
+  ram: z.array(schemaCreateRam),
   ukupnaCena: z.coerce.number()
 
     
