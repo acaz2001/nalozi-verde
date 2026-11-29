@@ -108,7 +108,7 @@ function NalogKartica({nalozi}) {
                   {nalozi.proizvod?.map((p, index) => {
                     return (
                       <div key={p._id} className='mt-2 border md:border-black border-none rounded-xl md:p-5 p-2.5'>
-                        <div className='md:text-4xl text-2xl font-semibold tracking-wide bg-amber-400
+                        <div className='md:text-4xl text-2xl font-semibold tracking-wide bg-black text-white
                         rounded-2xl p-3 mb-8 flex flex-row justify-between w-full'>
                           Proizvod {index+1}: <span>{p.cena} RSD</span>
                         </div>
@@ -243,8 +243,8 @@ function NalogKartica({nalozi}) {
                   {nalozi.ram?.map((p, ramIndex) => {
                     return (
                       <div key={p._id} className='flex flex-col gap-2 border border-black p-5 rounded-2xl'>
-                        <div className='text-4xl font-semibold tracking-wide bg-cyan-200
-                        rounded-2xl p-3 mb-3 flex flex-row justify-between'>
+                        <div className='text-4xl font-semibold tracking-wide bg-black
+                        rounded-2xl p-3 mb-3 flex flex-row justify-between text-white'>
                           Ram {ramIndex+1}: <span>{p.cenaRama} RSD</span>
                         </div>
                         <div className='flex flex-row gap-1.5 items-center'>

@@ -1,9 +1,10 @@
 'use client'
-import React, { Suspense } from 'react'
+import React from 'react'
 import FliterDugmeUredjeniNalozi from '../components/klijenti/FliterDugmeUredjeniNalozi'
 import NalogContainer from './NalogContainer'
 import UkupanBrojNalogaZaMesec from '../components/UkupanBrojNalogaZaMesec'
 import UkupnaZaradaOdNalogaZaMesec from '../components/smallUi/UkupnaZaradaOdNalogaZaMesec'
+import UkupanBrojNeUradjenihNalogaZaMesec from './smallUi/UkupanBrojNeUradjenihNalogaZaMesec'
 
 function NalogMain({nalozi, query, query2}) {
     const [aktivnostDugmeta, setAktivnostDugmeta] = React.useState(true)
@@ -22,10 +23,8 @@ function NalogMain({nalozi, query, query2}) {
     <div className='w-full'>
       <FliterDugmeUredjeniNalozi setAktivnostDugmeta={handleAktivnostDugmeta}/>
       <UkupanBrojNalogaZaMesec nalozi={nalozi} query={query} tekst={"Ukupan broj naloga za mesec"} />
-      <Suspense fallback='Loading'>
-        <UkupnaZaradaOdNalogaZaMesec nalozi={nalozi} tekst={"Ukupna zarada od naloga za ovaj mesec:"} valuta={"RSD"}/>
-      </Suspense>
-      
+      <UkupanBrojNeUradjenihNalogaZaMesec nalozi={nalozi} tekst={"Ukupan broj ne uradjenih naloga za mesec:"} />
+      <UkupnaZaradaOdNalogaZaMesec nalozi={nalozi} tekst={"Ukupna zarada od naloga za ovaj mesec:"} valuta={"RSD"}/>
       <NalogContainer nalozi={nalozi} query={query} query2={query2}
        aktivnostDugmeta={aktivnostDugmeta}/>
     </div>

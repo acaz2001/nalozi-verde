@@ -14,6 +14,7 @@ export async function PUT(request, { params }) {
         return NextResponse.json({ message: "Task updated successfully" }, { status: 200 });
     } catch (error) {
         console.error("Error updating task:", error);
+        console.error("Error updating task2:", id);
         return NextResponse.json({ error: "Failed to update task" }, { status: 500 });
     }
 }

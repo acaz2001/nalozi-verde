@@ -17,7 +17,7 @@ import {
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@/components/ui/field"
+} from "../ui/field"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -30,6 +30,7 @@ import moment from 'moment';
 import {obrada, proizvodi, rupe} from '../../lib/constants'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
 
 moment.locale('sr')
 const date = moment();
@@ -142,124 +143,108 @@ const schemaCreateProizvod = z.object({
 
 
   return (
-    <Card className="max-w-[1650px] mx-auto">
-        <CardHeader>
-            <CardTitle>Napravi novi nalog</CardTitle>
-                <CardDescription>
-                Popuni podatke ispod
-                </CardDescription>
-        </CardHeader>
-        <CardContent className='flex flex-col'>
-            <form
-            id="form-rhf-input"
-            className='space-y-3'
-            onSubmit={form.handleSubmit(onSubmit)}
-            >
-            <FieldGroup className='flex flex-row'>
+    <main>
+      <Card className="max-w-[1650px] mx-auto">
+          <CardHeader className='flex flex-row justify-between'>
+            <div>
+              <CardTitle>Promenite nalog</CardTitle>
+              <CardDescription>
+              Popuni podatke ispod
+              </CardDescription>
+            </div>
+            <div>
+              <Link href={`/odstampaj/${nalog._id}`} target='blank'>
+                <Button className={'cursor-pointer p-4'} variant={'secondary'}>
+                  Odštampaj nalog
+                </Button>
+              </Link>
+            </div>
+          </CardHeader>
+          <CardContent className='flex flex-col'>
+              <form
+              id="form-rhf-input"
+              className='space-y-3'
+              onSubmit={form.handleSubmit(onSubmit)}
+              >
+              <FieldGroup className='flex flex-row'>
+                  <Controller
+                      name="ime"
+                      rules={{
+                      required: true,
+                      }}
+                      control={form.control}
+                      render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                          <FieldLabel htmlFor="form-rhf-input-ime">
+                              Ime
+                          </FieldLabel>
+                          <Input
+                          {...field}
+                          id="form-rhf-input-ime"
+                          aria-invalid={fieldState.invalid}
+                          placeholder="Unesi neko ime"
+                          autoComplete="ime"
+                          type='text'
+                          defaultValue={nalog.ime}
+                          />
+                          <FieldDescription>
+                          
+                          </FieldDescription>
+                          {fieldState.invalid && (
+                          <FieldError errors={[fieldState.error]} />
+                          )}
+                      </Field>
+                      )}
+                  />
+                  <Controller
+                      name="brojTelefona"
+                      control={form.control}
+                      render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                          <FieldLabel htmlFor="form-rhf-input-brojTelefona">
+                          Broj telefona
+                          </FieldLabel>
+                          {/* */}
+                          <Input
+                          {...field}
+                          id="form-rhf-input-brojTelefona"
+                          aria-invalid={fieldState.invalid}
+                          placeholder="Unesi broj telefona"
+                          autoComplete="brojTelefona"
+                          type='text'
+                          defaultValue={nalog.brojTelefona}
+                          // onChange={(e) => (parseInt(e.target.value))}
+                          />
+                          <FieldDescription>
+                          
+                          </FieldDescription>
+                          {fieldState.invalid && (
+                          <FieldError errors={[fieldState.error]} />
+                          )}
+                      </Field>
+                      )}
+                  />
+                <div className='hidden'>
                 <Controller
-                    name="ime"
-                    rules={{
-                    required: true,
-                    }}
-                    control={form.control}
-                    render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="form-rhf-input-ime">
-                            Ime
-                        </FieldLabel>
-                        <Input
-                        {...field}
-                        id="form-rhf-input-ime"
-                        aria-invalid={fieldState.invalid}
-                        placeholder="Unesi neko ime"
-                        autoComplete="ime"
-                        type='text'
-                        defaultValue={nalog.ime}
-                        />
-                        <FieldDescription>
-                        
-                        </FieldDescription>
-                        {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                        )}
-                    </Field>
-                    )}
-                />
-                <Controller
-                    name="brojTelefona"
-                    control={form.control}
-                    render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="form-rhf-input-brojTelefona">
-                        Broj telefona
-                        </FieldLabel>
-                        {/* */}
-                        <Input
-                        {...field}
-                        id="form-rhf-input-brojTelefona"
-                        aria-invalid={fieldState.invalid}
-                        placeholder="Unesi broj telefona"
-                        autoComplete="brojTelefona"
-                        type='text'
-                        defaultValue={nalog.brojTelefona}
-                        // onChange={(e) => (parseInt(e.target.value))}
-                        />
-                        <FieldDescription>
-                        
-                        </FieldDescription>
-                        {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                        )}
-                    </Field>
-                    )}
-                />
-              <div className='hidden'>
-              <Controller
-                name="stanjeNaloga"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="form-rhf-stanjeNaloga">
-                      stanjeNaloga:
-                    </FieldLabel>
-                    <FieldDescription>
-                        Unesi dimenziju u centimetrima.
-                    </FieldDescription>
-                    <Input
-                      {...field}
-                      id="form-rhf-stanjeNaloga"
-                      aria-invalid={fieldState.invalid}
-                      placeholder="Unesi stanjeNaloga:"
-                      autoComplete="off"
-                      type = "string"
-                      defaultValue={'nijeUradjen'}
-                      //value={'nijeUradjen'}
-                    />
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                    
-                  </Field>
-                  
-                )}
-              />
-              <div className='hidden'>
-                <Controller
-                  name="datum"
+                  name="stanjeNaloga"
                   control={form.control}
                   render={({ field, fieldState }) => (
                     <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor="form-rhf-datum">
-                        datum:
+                      <FieldLabel htmlFor="form-rhf-stanjeNaloga">
+                        stanjeNaloga:
                       </FieldLabel>
+                      <FieldDescription>
+                          Unesi dimenziju u centimetrima.
+                      </FieldDescription>
                       <Input
                         {...field}
-                        id="form-rhf-datum"
+                        id="form-rhf-stanjeNaloga"
                         aria-invalid={fieldState.invalid}
-                        placeholder="Unesi datum:"
+                        placeholder="Unesi stanjeNaloga:"
                         autoComplete="off"
                         type = "string"
-                        defaultValue={datum}
+                        defaultValue={'nijeUradjen'}
+                        //value={'nijeUradjen'}
                       />
                       {fieldState.invalid && (
                         <FieldError errors={[fieldState.error]} />
@@ -269,186 +254,214 @@ const schemaCreateProizvod = z.object({
                     
                   )}
                 />
-              </div>
-            </div>
-            </FieldGroup>
-            <FieldGroup>
-              {/* */}
-              {nalog.proizvod.map((p,i) => {
-                return (
-                  <div key={p.imeProizvoda}>
-                      <section  className='bg-amber-600'>
-                        <h1>{p.imeProizvoda}</h1>
-                        <h1></h1>
-                        <Controller
-                            control={form.control}
-                            name={`proizvod.${i}.sirinaProizvoda`}
-                            render={({ field, fieldState  }) => (
-                                <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor="form-rhf-input-proizvod-sirinaProizvoda">
-                                        {`Širina za ${i+1} proizvod`}
-                                </FieldLabel>
-                                {/* */}
-                                <Input
-                                    {...field}
-                                    id="form-rhf-input-proizvod-sirinaProizvoda"
-                                    aria-invalid={fieldState.invalid}
-                                    placeholder="Unesi širinu"
-                                    autoComplete="sirina"
-                                    type="number"
-                                    defaultValue={p.sirinaProizvoda}
-                                    />
-                                <FieldDescription>
-                                    Unesi dimenziju u centimetrima
-                                    </FieldDescription>
-                                    {fieldState.invalid && (
-                                    <FieldError errors={[fieldState.error]} />
-                                )}
-                                </Field>
-                        )}/>
-                        <Controller
-                            control={form.control}
-                            name={`proizvod.${i}.duzinaProizvoda`}
-                            render={({ field, fieldState  }) => (
-                                <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor="form-rhf-input-proizvod-duzinaProizvoda">
-                                        {`Dužina za ${i+1} proizvod`}
-                                </FieldLabel>
-                                {/* */}
-                                <Input
-                                    {...field}
-                                    id="form-rhf-input-proizvod-duzinaProizvoda"
-                                    aria-invalid={fieldState.invalid}
-                                    placeholder="Unesi duzinu"
-                                    autoComplete="duzina"
-                                    type="number"
-                                    defaultValue={p.duzinaProizvoda}
-                                    />
-                                <FieldDescription>
-                                    Unesi dimenziju u centimetrima
-                                    </FieldDescription>
-                                    {fieldState.invalid && (
-                                    <FieldError errors={[fieldState.error]} />
-                                )}
-                                </Field>
-                        )}/>
-                        <Controller
-                          control={form.control}
-                          name={`proizvod.${i}.obradaProizvoda`}
-                          render={({ field, fieldState  }) => (
-                              <div className="flex flex-col gap-2 w-full">
-                              <FieldLabel htmlFor={`form-rhf-input-proizvod.${i}-obradaProizvoda`}>
-                                  {`Obrada za ${i+1}. proizvod`}
-                              </FieldLabel>
-                              <Select
-                                  name = {field.name}
-                                  value={field.value}
-                                  onValueChange={field.onChange}
-                                  defaultValue={p.obradaProizvoda}
-                              >
-                              <SelectTrigger aria-invalid={fieldState.invalid ? true : undefined}>
-                                  <SelectValue placeholder="Izaberi obradu." />
-                              </SelectTrigger>
-                              <SelectContent>
-                              {obrada.map((o) => (
-                                <SelectItem key={o.value} value={o.value}>
-                                  {o.label}
-                                </SelectItem>  
-                              ))}
-                              </SelectContent>
-                                  </Select>
-                              </div>
-                        )}/>
-                          {/* */}
-                        {p.rupe.map((r,rIndex) => {
-                          return (
-                            <div key={r.rIndex}>
-                              <Controller
-                                  control={form.control}
-                                  name={`proizvod.${i+1}.rupe.${rIndex+1}.fiRupe`}
-                                  render={({ field, fieldState  }) => (
-                                  <div className="flex flex-col">
-                                    <h1>Index Rupe: {rIndex+1}</h1>
-                                  <FieldLabel htmlFor="form-rhf-input-proizvod-brojRupaProizvoda">
-                                          {`Fi rupe ${rIndex+1}`}
-                                      </FieldLabel>
-                                  <Select
-                                      name = {field.name}
-                                      value={field.value}
-                                      onValueChange={field.onChange}
-                                      defaultValue={r.fiRupe}
-                                  >
-                                  <SelectTrigger aria-invalid={fieldState.invalid ? true : undefined}>
-                                      <SelectValue placeholder="Izaberi proizvod" />
-                                  </SelectTrigger>
-                                  <SelectContent>
-                                  {rupe.map((p) => (
-                                      <SelectItem key={p.value} value={p.value}>
-                                      {p.label}
-                                      </SelectItem>
-                                  ))}
-                                  </SelectContent>
-                                  
-                                      </Select>
-                                  </div> 
-                              )}/>
-                              <Controller
-                                    control={form.control}
-                                    name={`proizvod.${i}.rupe.${rIndex}.brojRupa`}
-                                    render={({ field, fieldState  }) => (
-                                    <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel htmlFor="form-rhf-input-proizvod-brojRupaProizvoda">
-                                            {`Broj Rupa za ${rIndex+1} proizvod za Rupe`}
-                                        </FieldLabel>
-                                        {/* */}
-                                        <Input
-                                            {...field}
-                                            id="form-rhf-input-proizvod-brojRupaProizvoda"
-                                            aria-invalid={fieldState.invalid}
-                                            placeholder="Unesi broj rupa."
-                                            autoComplete="brojRupa"
-                                            type="number"
-                                            defaultValue={r.brojRupa}
-                                        />
-                                        <FieldDescription>
-                                            Unesi broj rupa po kolicini.
-                                        </FieldDescription>
-                                        {fieldState.invalid && (
-                                            <FieldError errors={[fieldState.error]} />
-                                        )}
-                                        
-                                    </Field>
-                                )}/>
-                              <p>{r.fiRupe} - {r.brojRupa}kom</p>
-                            </div>
-                          )
-                        })}
+                <div className='hidden'>
+                  <Controller
+                    name="datum"
+                    control={form.control}
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor="form-rhf-datum">
+                          datum:
+                        </FieldLabel>
+                        <Input
+                          {...field}
+                          id="form-rhf-datum"
+                          aria-invalid={fieldState.invalid}
+                          placeholder="Unesi datum:"
+                          autoComplete="off"
+                          type = "string"
+                          defaultValue={datum}
+                        />
+                        {fieldState.invalid && (
+                          <FieldError errors={[fieldState.error]} />
+                        )}
                         
-                      </section>
+                      </Field>
                       
-                  </div>
-                )
-              })}
-            </FieldGroup>
-            
-                <Proizvod nalog={nalog}/>
-            <FieldGroup>
-            </FieldGroup>
-            
-            <div className='text-red-600 text-sm mt-1'>
-                {/* Error: Course chapters */}
-                {form.formState.errors.proizvod?.message}
-            </div>
-            <Button
-                className='px-4 py-2 bg-blue-600 rounded-lg text-white'
-                type='submit'
-            >
-                Submit
-            </Button>
-            </form>
-            
-        </CardContent>
-    </Card>
+                    )}
+                  />
+                </div>
+              </div>
+              </FieldGroup>
+              <FieldGroup>
+                {/* */}
+                {nalog.proizvod.map((p,i) => {
+                  return (
+                    <div key={p.imeProizvoda}>
+                        <section  className=''>
+                          <h1>{p.imeProizvoda}</h1>
+                          <h1></h1>
+                          <Controller
+                              control={form.control}
+                              name={`proizvod.${i}.sirinaProizvoda`}
+                              render={({ field, fieldState  }) => (
+                                  <Field data-invalid={fieldState.invalid}>
+                                  <FieldLabel htmlFor="form-rhf-input-proizvod-sirinaProizvoda">
+                                          {`Širina za ${i+1} proizvod`}
+                                  </FieldLabel>
+                                  {/* */}
+                                  <Input
+                                      {...field}
+                                      id="form-rhf-input-proizvod-sirinaProizvoda"
+                                      aria-invalid={fieldState.invalid}
+                                      placeholder="Unesi širinu"
+                                      autoComplete="sirina"
+                                      type="number"
+                                      defaultValue={p.sirinaProizvoda}
+                                      onChange={field.onChange}
+                                      />
+                                  <FieldDescription>
+                                      Unesi dimenziju u centimetrima
+                                      </FieldDescription>
+                                      {fieldState.invalid && (
+                                      <FieldError errors={[fieldState.error]} />
+                                  )}
+                                  </Field>
+                          )}/>
+                          <Controller
+                              control={form.control}
+                              name={`proizvod.${i}.duzinaProizvoda`}
+                              render={({ field, fieldState  }) => (
+                                  <Field data-invalid={fieldState.invalid}>
+                                  <FieldLabel htmlFor="form-rhf-input-proizvod-duzinaProizvoda">
+                                          {`Dužina za ${i+1} proizvod`}
+                                  </FieldLabel>
+                                  {/* */}
+                                  <Input
+                                      {...field}
+                                      id="form-rhf-input-proizvod-duzinaProizvoda"
+                                      aria-invalid={fieldState.invalid}
+                                      placeholder="Unesi duzinu"
+                                      autoComplete="duzina"
+                                      type="number"
+                                      defaultValue={p.duzinaProizvoda}
+                                      />
+                                  <FieldDescription>
+                                      Unesi dimenziju u centimetrima
+                                      </FieldDescription>
+                                      {fieldState.invalid && (
+                                      <FieldError errors={[fieldState.error]} />
+                                  )}
+                                  </Field>
+                          )}/>
+                          <Controller
+                            control={form.control}
+                            name={`proizvod.${i}.obradaProizvoda`}
+                            render={({ field, fieldState  }) => (
+                                <div className="flex flex-col gap-2 w-full">
+                                <FieldLabel htmlFor={`form-rhf-input-proizvod.${i}-obradaProizvoda`}>
+                                    {`Obrada za ${i+1}. proizvod`}
+                                </FieldLabel>
+                                <Select
+                                    name = {field.name}
+                                    value={field.value}
+                                    onValueChange={field.onChange}
+                                    defaultValue={p.obradaProizvoda}
+                                >
+                                <SelectTrigger aria-invalid={fieldState.invalid ? true : undefined}>
+                                    <SelectValue placeholder="Izaberi obradu." />
+                                </SelectTrigger>
+                                <SelectContent>
+                                {obrada.map((o) => (
+                                  <SelectItem key={o.value} value={o.value}>
+                                    {o.label}
+                                  </SelectItem>  
+                                ))}
+                                </SelectContent>
+                                    </Select>
+                                </div>
+                          )}/>
+                            {/* */}
+                          {p.rupe.map((r,rIndex) => {
+                            return (
+                              <div key={r.rIndex}>
+                                <Controller
+                                    control={form.control}
+                                    name={`proizvod.${i+1}.rupe.${rIndex+1}.fiRupe`}
+                                    render={({ field, fieldState  }) => (
+                                    <div className="flex flex-col">
+                                      <h1>Index Rupe: {rIndex+1}</h1>
+                                    <FieldLabel htmlFor="form-rhf-input-proizvod-brojRupaProizvoda">
+                                            {`Fi rupe ${rIndex+1}`}
+                                        </FieldLabel>
+                                    <Select
+                                        name = {field.name}
+                                        value={field.value}
+                                        onValueChange={field.onChange}
+                                        defaultValue={r.fiRupe}
+                                    >
+                                    <SelectTrigger aria-invalid={fieldState.invalid ? true : undefined}>
+                                        <SelectValue placeholder="Izaberi proizvod" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                    {rupe.map((p) => (
+                                        <SelectItem key={p.value} value={p.value}>
+                                        {p.label}
+                                        </SelectItem>
+                                    ))}
+                                    </SelectContent>
+                                    
+                                        </Select>
+                                    </div> 
+                                )}/>
+                                <Controller
+                                      control={form.control}
+                                      name={`proizvod.${i}.rupe.${rIndex}.brojRupa`}
+                                      render={({ field, fieldState  }) => (
+                                      <Field data-invalid={fieldState.invalid}>
+                                          <FieldLabel htmlFor="form-rhf-input-proizvod-brojRupaProizvoda">
+                                              {`Broj Rupa za ${rIndex+1} proizvod za Rupe`}
+                                          </FieldLabel>
+                                          {/* */}
+                                          <Input
+                                              {...field}
+                                              id="form-rhf-input-proizvod-brojRupaProizvoda"
+                                              aria-invalid={fieldState.invalid}
+                                              placeholder="Unesi broj rupa."
+                                              autoComplete="brojRupa"
+                                              type="number"
+                                              defaultValue={r.brojRupa}
+                                          />
+                                          <FieldDescription>
+                                              Unesi broj rupa po kolicini.
+                                          </FieldDescription>
+                                          {fieldState.invalid && (
+                                              <FieldError errors={[fieldState.error]} />
+                                          )}
+                                          
+                                      </Field>
+                                  )}/>
+                                <p>{r.fiRupe} - {r.brojRupa}kom</p>
+                              </div>
+                            )
+                          })}
+                          
+                        </section>
+                        
+                    </div>
+                  )
+                })}
+              </FieldGroup>
+              
+                  <Proizvod nalog={nalog}/>
+              <FieldGroup>
+              </FieldGroup>
+              
+              <div className='text-red-600 text-sm mt-1'>
+                  {/* Error: Course chapters */}
+                  {form.formState.errors.proizvod?.message}
+              </div>
+              <Button
+                  className='px-4 py-2 bg-blue-600 rounded-lg text-white'
+                  type='submit'
+              >
+                  Submit
+              </Button>
+              </form>
+              
+          </CardContent>
+      </Card>
+    </main>
   )
 }
 
