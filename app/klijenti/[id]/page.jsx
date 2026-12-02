@@ -1,5 +1,5 @@
 import React from 'react'
-import { getKlijentId } from '../../../actions/action'
+import { getKlijentId, getSviNaloziZaKlijenta } from '../../../actions/action'
 import KlijentCard from '../../../components/klijenti/KlijentCard';
 import KlijentMain from '../../../components/klijenti/KlijentMain';
 
@@ -20,8 +20,24 @@ async function getPostsKabine() {
   return res.json();
 } 
 
-async function KlijentiDynamicPage({params}) {
+
+
+
+async function KlijentiDynamicPage({params, searchParams}) {
     const { id } = await params;
+    const {query} = await searchParams;
+
+    
+    
+
+  async function fetchNaloziZaKlijenta() {
+    const res = await getSviNaloziZaKlijenta(query, id)
+    return res.json()
+  }
+
+  const fecovaniNaloziZaKlijenta = await fetchNaloziZaKlijenta();
+
+  console.log('searchParams',fecovaniNaloziZaKlijenta);
     
   const klijent = await klijentId(id) // klijenti je objekat odredjenog id-a
 
@@ -41,7 +57,7 @@ async function KlijentiDynamicPage({params}) {
       <div className='max-w-[1650px] mx-auto px-10 flex flex-col'>
         <KlijentCard klijent={klijent} ceoObjekat={true} brojNaloga={brojNaloga} ukupanBrojNaloga={true}/>
         <section>
-          <KlijentMain klijentNalozi={nalozi} kabineNalozi={kabineNalozi}/>
+          <KlijentMain klijentNalozi={fecovaniNaloziZaKlijenta[0].nalozi} kabineNalozi={fecovaniNaloziZaKlijenta[1].kabineNalozi}/>
         </section>
         
       </div>

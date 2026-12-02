@@ -8,6 +8,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
+  SelectSeparator
 } from "@/components/ui/select"
 import { useDebouncedCallback } from 'use-debounce';
 import { usePathname, useSearchParams, useRouter } from 'next/navigation';
@@ -25,7 +26,7 @@ const meseci = [
   { label: "Septembar", value: "septembar" },
   { label: "Oktobar", value: "oktobar" },
   { label: "Novembar", value: "novembar" },
-  { label: "Decembar", value: "decembar" }
+  { label: "Decembar", value: "decembar" },
 ]
 
 moment.locale('sr')
@@ -47,6 +48,8 @@ function Kalendar2() {
 
 
     console.log("KALENDAR SEARCH:" + searchParams.get('query')?.toString())
+
+    const url = new URLSearchParams(searchParams);
 
     const handleSearch = useDebouncedCallback((term) => {
             const params = new URLSearchParams(searchParams);
@@ -75,23 +78,28 @@ function Kalendar2() {
             ))}
         </select> */}
     <Select 
-    defaultValue={searchParams.get('query')?.toString()} 
+        defaultValue={searchParams.get('query')?.toString() || 'Auto'} 
         onValueChange={(value) => {
             console.log("TEST",);
             
             handleSearch(value);
         }}>
         <SelectTrigger className="w-full max-w-38 z-50">
-            <SelectValue />
+            <SelectValue placeholder="Svi nalozi" />
         </SelectTrigger>
         <SelectContent position={alignItemWithTrigger ? "item-aligned" : "popper"}>
             <SelectGroup>
             <SelectLabel>Izaberi datum:</SelectLabel>
+            <SelectItem  value={''}>
+                Svi nalozi
+            </SelectItem>
+             <SelectSeparator />
             {meseci.map((item) => (
                 <SelectItem key={item.value} value={item.value}>
                 {item.label}
                 </SelectItem>
             ))}
+             
             </SelectGroup>
         </SelectContent>
     </Select>

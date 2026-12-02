@@ -202,3 +202,41 @@ export async function getKlijentId(id){
   return NextResponse.json(klijent)
 
 }
+
+export async function getSviNaloziZaKlijenta(query, id) {
+  await dbConnect();
+
+  let regex = new RegExp(query,"i");
+
+  const klijent = await Klijent.findById(id || '');
+
+  if (query) {
+    try {
+      
+      const nalozi = await Nalozi.find({ime: klijent.ime, datum: regex});
+      const kabineNalozi = await KabineNalozi.find({ime: klijent.ime, datum: regex});
+      //const sviNalozi = nalozi.concat(kabineNalozi)
+
+      return NextResponse.json([{nalozi},{kabineNalozi}],{ message: "getSviNaloziZaKlijenta uspesno"}, {status: 200})
+    }
+    catch(error) {
+      return NextResponse.json({ error: `Error pri trezenju naloga za klijenta id: ${id}` }, { status: 500 });
+    }
+  }
+  else {
+    try {
+      const nalozi = await Nalozi.find({ime: klijent.ime});
+      const kabineNalozi = await KabineNalozi.find({ime: klijent.ime});
+      // const sviNalozi = nalozi.concat(kabineNalozi)
+
+      return NextResponse.json([{nalozi},{kabineNalozi}],{ message: "getSviNaloziZaKlijenta uspesno"}, {status: 200})
+      // return NextResponse.json(['query ne postoji'])
+    }
+    catch(error) {
+      return NextResponse.json({ error: `Error pri trezenju naloga za klijenta id: ${id}` }, { status: 500 });
+    }
+  }
+
+
+  
+}

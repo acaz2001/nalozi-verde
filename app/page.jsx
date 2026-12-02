@@ -2,6 +2,7 @@ import { Naslov} from "../components/typography/Kontent"
 // import { PDFViewer } from "@react-pdf/renderer";
 // import MyDocument from "../components/pdf/MyDocument"
 import {getNaloziPoMesecima, sviNaloziPoMesecu} from "../actions/action"
+import { unstable_cache } from "next/cache";
 
 const test = {
   ime: 'Aca Zivkovic',
@@ -69,7 +70,7 @@ async function fetchSviNaloziPoMesecu() {
 
 export default async function Home() {
   const naloziPoMesecima = await fetchNaloziPoMesecima()
-  const sviNaloziPoMesecu = await fetchSviNaloziPoMesecu()
+  const sviNaloziPoMesecu = unstable_cache(await fetchSviNaloziPoMesecu()) 
   
 
   const cenaNalogaZaMesec = naloziPoMesecima.map(({ukupnaCena}) => ukupnaCena)
