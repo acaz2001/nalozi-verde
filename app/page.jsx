@@ -1,7 +1,7 @@
-'use client'
 import { Naslov} from "../components/typography/Kontent"
 // import { PDFViewer } from "@react-pdf/renderer";
 // import MyDocument from "../components/pdf/MyDocument"
+import {getNaloziPoMesecima, sviNaloziPoMesecu} from "../actions/action"
 
 const test = {
   ime: 'Aca Zivkovic',
@@ -54,8 +54,38 @@ const test = {
 
 }
 
-export default function Home() {
+async function fetchNaloziPoMesecima() {
+  const res = await getNaloziPoMesecima();
+  return res.json();
+}
+
+
+async function fetchSviNaloziPoMesecu() {
+  const res = await sviNaloziPoMesecu('decembar');
+  return res.json();
+}
+
+
+
+export default async function Home() {
+  const naloziPoMesecima = await fetchNaloziPoMesecima()
+  const sviNaloziPoMesecu = await fetchSviNaloziPoMesecu()
   
+
+  const cenaNalogaZaMesec = naloziPoMesecima.map(({ukupnaCena}) => ukupnaCena)
+  let sum = cenaNalogaZaMesec.reduce((accumulator, currentValue) => {
+    return accumulator + currentValue
+  },0);
+
+  const cenaRsd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'RSD',
+}).format(sum);
+
+
+  console.log('Mesecima', sviNaloziPoMesecu);
+
+
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex flex-1 w-full max-w-[1650px] flex-col items-center justify-between py-32 px-16 sm:items-start">
@@ -63,7 +93,8 @@ export default function Home() {
           <MyDocument nalog={test}/>
         </PDFViewer> */}
         <section>
-          <Naslov className={''}>Nalozi Ovaj Mesec</Naslov>
+          <Naslov className={''}>Nalozi Ovaj Mesec: {naloziPoMesecima.length}</Naslov>
+          <h1>Cena: {cenaRsd} rsd</h1>
         </section>
       </main>
     </div>

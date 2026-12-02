@@ -73,9 +73,6 @@ function NalogKartica({nalozi}) {
 
   }
 
-  console.log("NNN:" , nalozi);
-  
-
   return (
       <ItemGroup className="w-full  flex flex-col gap-5 relative hover:scale-101 overflow-visible 
       transition-all duration-200 cursor-pointer border border-gray-400 my-5 rounded-2xl"

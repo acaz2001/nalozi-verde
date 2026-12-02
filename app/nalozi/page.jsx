@@ -2,25 +2,31 @@ import React from "react"
 import Kalendar2 from "../../components/Kalendar2"
 import Search from "../../components/Search"
 import NalogMain from "../../components/NalogMain"
+import { sviNaloziPoMesecu } from "@/actions/action"
 
-async function getPosts() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/nalozi`, {method:"GET"});
-  console.log("DS:", res);
+// async function getPosts() {
+//   const res = await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/nalozi`, {method:"GET"});
+//   console.log("DS:", res);
   
-  return res.json();
-}
+//   return res.json();
+// }
+
 
 export default async function Nalozi(props) {
-  console.log("TEST:" , `${process.env.NEXT_PUBLIC_DOMAIN}api/nalozi`);
-  
   const searchParams = await props.searchParams;
   const query = searchParams?.query;
   const query2 = searchParams?.pretraga;
   //const currentPage = Number(searchParams?.page) || 1;
 
-    const nalozi =  await getPosts(); // nalozi je array of objects
+  async function fetchSviNaloziPoMesecu() {
+    const res = await sviNaloziPoMesecu(query);
+    return res.json();
+  }
 
-    //console.log("NALOZI SU:"+ JSON.stringify(nalozi[0]))
+    // const nalozi =  await getPosts(); // nalozi je array of objects
+    const nalozi = await fetchSviNaloziPoMesecu()
+
+    // console.log("searchParams"+ searchParams)
 
   return (
         <div>
@@ -47,46 +53,3 @@ export default async function Nalozi(props) {
   )
 }
 
-
-{/*
-import React from "react"
-import Charts from "../../components/charts/Charts"
-import NalogKartica from "../../components/NalogKartica"
-import Kalendar from "../../components/Kalendar"
-import { Award } from "lucide-react";
-import NalogContainer from "../../components/NalogContainer";
-
-
-async function getPosts() {
-  const res = await fetch("http://localhost:3000/api/nalozi", {method:"GET"});
-  return res.json();
-}
-
-export default async function Nalozi() {
-
-    const nalozi = await getPosts();
-
-    console.log("NALOZI SU:"+nalozi)
-
-  return (
-    <div>
-        <Kalendar />
-        <div>
-          <label for="name">Pretraži nalog:</label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            required
-            size="10"
-            className="border-2" />
-        </div>
-        
-        <NalogContainer nalozi={nalozi}/>
-        
-        
-    </div>
-  )
-}
-  
-*/}

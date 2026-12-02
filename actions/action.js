@@ -1,16 +1,25 @@
 "use server"
-import { promises as fs } from "fs";
+// import { promises as fs } from "fs";
 //import { redirect } from "next/navigation";
 //import { NextResponse } from "next/server";
-import path from "path";
+// import path from "path";
 //import { file } from "zod";
-import { revalidateTag, revalidatePath } from 'next/cache'
+import { revalidatePath } from 'next/cache'
 import { NextResponse } from "next/server";
 import KabineNalozi from "../lib/models/KabineNalozi";
 import Nalozi from "../lib/models/Nalozi";
 import Klijent from "../lib/models/Klijent"
 import dbConnect from "../lib/db";
+import moment from 'moment'
+import 'moment/locale/sr';
 import { toast } from "sonner";
+import { cacheLife } from 'next/cache';
+
+moment.locale('sr')
+let date = moment();
+let datum = date.format("MMMM DD YYYY")
+let mesec = date.format("MMMM")
+
 
 
 // const filePath = path.join(process.cwd(), "data", "tusKabineNalozi.json");
@@ -139,6 +148,42 @@ export async function naloziPromenaStanjaNalogaNijeUradjen(id) {
       console.error("Error updating task:", error);
       return NextResponse.json({ error: "Failed to update task" }, { status: 500 });
     }
+}
+
+// Get naloge po mesecima iz baze
+export async function getNaloziPoMesecima() {
+  try {
+    await dbConnect()
+    let regex = new RegExp(mesec,"i");
+    const nalozi = await Nalozi.find({datum: regex, stanjeNaloga: 'uradjen'})
+    const kabineNalozi = await KabineNalozi.find({datum: regex, stanjeNaloga: 'uradjen'})
+    // const array = ["a", "b", "c"]
+    const sviNalozi = nalozi.concat(kabineNalozi)
+  
+    return NextResponse.json(sviNalozi, console.log('sviNalozi ser', sviNalozi),
+     { message: "getNaloziPoMesecima uspesno"}, {status: 200})
+  }
+  catch(error) {
+    console.error("Error updating task getNaloziPoMesecima:", error);
+      return NextResponse.json({ error: "Failed to update task getNaloziPoMesecima" }, { status: 500 });
+  }
+}
+
+export async function sviNaloziPoMesecu(mesecArg) {
+
+  try {
+    await dbConnect();
+    let regex = new RegExp(mesecArg,"i");
+    const nalozi = await Nalozi.find({datum: regex});
+
+    return NextResponse.json(nalozi,{ message: "getNaloziPoMesecima uspesno"}, {status: 200})
+  }
+  catch(error) {
+    console.log(`Error pri trezenju naloga po mesecu ${mesecArg}`);
+    return NextResponse.json({ error: `Error pri trezenju naloga po mesecu ${mesecArg}` }, { status: 500 });
+    
+  }
+  
 }
 
 //--------------KLIJENT------------------

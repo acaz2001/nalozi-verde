@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 import { hostname } from "os";
 
 const nextConfig: NextConfig = {
+  cacheComponents: true,
+  // partialPrefetching: true,
+  serverExternalPackages: ["pdfkit"],
   typescript: {
     ignoreBuildErrors: true,
     tsconfigPath: 'tsconfig.json',
