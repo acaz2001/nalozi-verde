@@ -41,21 +41,21 @@ async function KlijentiDynamicPage({params, searchParams}) {
     
   const klijent = await klijentId(id) // klijenti je objekat odredjenog id-a
 
-  const naloziSvi = await getPosts(); // nalozi je array of objects
-  const nalozi = naloziSvi.filter((nalog) => nalog.ime === klijent.ime)
+  // const naloziSvi = await getPosts(); // nalozi je array of objects
+  // const nalozi = naloziSvi.filter((nalog) => nalog.ime === klijent.ime)
   
-  const kabineNaloziSvi = await getPostsKabine();
-  const kabineNalozi = kabineNaloziSvi.filter((nalog) => nalog.ime === klijent.ime)
-  console.log("PARAMS ID:",kabineNalozi.length + nalozi.length); 
+  // const kabineNaloziSvi = await getPostsKabine();
+  // const kabineNalozi = kabineNaloziSvi.filter((nalog) => nalog.ime === klijent.ime)
+  // console.log("PARAMS ID:",kabineNalozi.length + nalozi.length); 
   
-  let brojNaloga = kabineNalozi.length + nalozi.length;
+  // let brojNaloga = kabineNalozi.length + nalozi.length;
 
   
 
   return (
     <div className='w-full'>
       <div className='max-w-[1650px] mx-auto px-10 flex flex-col'>
-        <KlijentCard klijent={klijent} ceoObjekat={true} brojNaloga={brojNaloga} ukupanBrojNaloga={true}/>
+        <KlijentCard klijent={klijent} ceoObjekat={true} brojNaloga={fecovaniNaloziZaKlijenta.length} ukupanBrojNaloga={true} />
         <section>
           <KlijentMain klijentNalozi={fecovaniNaloziZaKlijenta[0].nalozi} kabineNalozi={fecovaniNaloziZaKlijenta[1].kabineNalozi}/>
         </section>

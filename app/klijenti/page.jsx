@@ -39,7 +39,7 @@ async function KlijentiPage(props) {
           </div>
           <div className="flex flex-col items-start gap-2.5 z-50 mt-5 w-full">
             <div>
-              <label for="name" className='text-lg font-medium'>
+              <label htmlFor="name" className='text-lg font-medium'>
                 Pretraži klijenta:
               </label>
               <p className='text-sm text-gray-500'>

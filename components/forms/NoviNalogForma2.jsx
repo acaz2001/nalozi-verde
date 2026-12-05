@@ -177,6 +177,7 @@ export const NoviNalog2 = ({klijenti} ) => {
     useEffect(() => {
       setValue('datum', datum)
       setValue('stanjeNaloga', 'nijeUradjen')
+      setValue('placeno', false)
     },[])
 
     useEffect(() => {
@@ -199,7 +200,7 @@ export const NoviNalog2 = ({klijenti} ) => {
 
     // }, [findBrojTelefona?.telefon === undefined]);
 
-    console.log('findBrojTelefona?.telefon', findBrojTelefona?.telefon);
+    
     
     
 
@@ -606,7 +607,7 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi}) => {
       {/*  */}
       let cenaUsluge = (duzina/100) * (sirina/100) * usluga?.cena
 
-      console.log('cenaUsluge', cenaUsluge);
+
       
 
       //End Usluga
@@ -660,8 +661,7 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi}) => {
 
 
     //const watchProizvod = watch('proizvod')
-    
-    console.log("Izabrani Pr",slikaProizvodaString)
+
 
     
   return (

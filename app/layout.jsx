@@ -33,7 +33,7 @@ export default function RootLayout({
     >
       <body className={`min-h-full flex flex-col relative ${noto_sans.className}`}>
         <Header />
-        <TooltipProvider> 
+        <TooltipProvider aschild> 
           {children}
         </TooltipProvider>
         <Toaster />

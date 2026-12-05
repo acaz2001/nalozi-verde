@@ -43,7 +43,7 @@ async function TusKabineNaloziPage(props) {
       <main className="max-w-[1650px] mx-auto md:px-5 px-0">
         <div className="flex flex-row justify-between p-5 items-end">
           <div className="flex flex-col items-start gap-2.5">
-            <label for="name">Pretraži nalog:</label>
+            <label htmlFor="name">Pretraži nalog:</label>
             <Suspense fallback='Loading'>
               <Search placeholder={"Pretraži nalog po imeni ili br. telefona..."} />
             </Suspense>

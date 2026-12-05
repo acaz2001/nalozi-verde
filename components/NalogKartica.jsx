@@ -1,7 +1,7 @@
 'use client'
-import React from 'react'
+import React, { useEffect } from 'react'
 
-import {  Check, X, Pencil, ChevronDownIcon , Ban, CircleUserRound  , MirrorRectangular, PencilRuler, Images, BanknoteArrowUp  } from "lucide-react"
+import {  Check, X, Pencil, ChevronDownIcon , Ban, CircleUserRound  , MirrorRectangular, PencilRuler, Images, BanknoteArrowUp, CircleDollarSign  } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/tooltip"
 import Link from 'next/link'
 import {naloziPromenaStanjaNaloga} from '../actions/action'
-import {naloziPromenaStanjaNalogaNijeUradjen} from '../actions/action'
+import {naloziPromenaStanjaNalogaNijeUradjen, naloziPromenaPlacanjaNijePlaceno, naloziPromenaPlacanjaPlaceno} from '../actions/action'
 import Image from 'next/image'
 import {
   Collapsible,
@@ -54,6 +54,7 @@ const people = [
 function NalogKartica({nalozi}) {
   const [isOpen, setIsOpen] = React.useState(false)
   const [open, setOpen] = React.useState(false)
+  // const [serverRes, setServerRes] = React.useState("");
 
   const deleteNalog = async (nalogId) => {
     const response = await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/nalozi/${nalogId}`, {
@@ -73,6 +74,20 @@ function NalogKartica({nalozi}) {
 
   }
 
+  const handleNaloziPromenaPlacanjaNijePlaceno = async(id) => {
+    await naloziPromenaPlacanjaNijePlaceno(id)
+    toast('Promena plaćanja u nije plaćeno!', { position: "bottom-right" })
+  }
+
+  const handleNaloziPromenaPlacanjaPlaceno = async(id) => {
+    await naloziPromenaPlacanjaPlaceno(id);
+    setServerRes(resJosn.message)
+
+  }
+
+
+  
+  
   return (
       <ItemGroup className="w-full  flex flex-col gap-5 relative hover:scale-101 overflow-visible 
       transition-all duration-200 cursor-pointer border border-gray-400 my-5 rounded-2xl"
@@ -87,10 +102,13 @@ function NalogKartica({nalozi}) {
                     {nalozi.ime}
                   </ItemTitle>
                   <ItemTitle className='md:text-2xl text-xl text-gray-500'>
-                    / 0{nalozi.brojTelefona}
+                    / {nalozi.brojTelefona}
                   </ItemTitle>
                   <ItemTitle className='text-2xl text-gray-500 md:block hidden'>
                     / Ukupna cena naloga: {nalozi.ukupnaCena} RSD
+                  </ItemTitle>
+                  <ItemTitle className='text-2xl text-gray-500 md:hidden block'>
+                    / {nalozi.ukupnaCena} RSD
                   </ItemTitle>
                   {/* <ItemTitle className='text-[18px]'>{nalozi.stanjeNaloga}</ItemTitle> */}
                 </div>
@@ -99,7 +117,7 @@ function NalogKartica({nalozi}) {
             </CollapsibleTrigger>
             <CollapsibleContent>
 
-            <Item className="md:w-full w-fit rounded-3xl relative mb-5 bg-transparent p-0">
+            <Item className="md:w-full w-full rounded-3xl relative mb-5 bg-transparent p-0">
              <main className={`md:gap-5 gap-2 flex md:flex-row flex-col flex-col-reverse w-full rounded-3xl relative md:mt-0 mt-3`}>
               <ItemContent className={`md:p-5 mt-3 gap-8 rounded-2xl ${nalozi.stanjeNaloga === 'nijeUradjen' ? 'bg-[#f0f0f06f]' : 'bg-green-200' }`}>
                   {nalozi.proizvod?.map((p, index) => {
@@ -170,17 +188,19 @@ function NalogKartica({nalozi}) {
                           </>
                           : null}
                           
-                          <section className='bg-blue-100 rounded-xl p-3 flex flex-col gap-2 h-fit w-full'>
-                            <ItemTitle className='font-medium md:text-xl text-base text-nowrap'>
-                              Napomena*
-                            </ItemTitle>
-                            <ItemDescription className='md:text-base text-sm h-auto'>
-                              {p.napomenaProizvoda}
-                            </ItemDescription>
-                          </section>
+                          {nalozi.napomenaProizvoda && 
+                            <section className='bg-blue-100 rounded-xl p-3 flex flex-col gap-2 h-fit w-full'>
+                              <ItemTitle className='font-medium md:text-xl text-base text-nowrap'>
+                                Napomenas*
+                              </ItemTitle>
+                              <ItemDescription className='md:text-base text-sm h-auto'>
+                                {p.napomenaProizvoda}
+                              </ItemDescription>
+                            </section>
+                          }
 
-                          <section className='flex flex-col items-start gap-1.5'>
-                            {p.dodatnoZaNaplatuProizvod != 0 ?
+                          {p.dodatnoZaNaplatuProizvod != 0 ?
+                          <section className='flex flex-col items-start gap-1.5 w-full text-wrap'>
                               <div className='flex flex-row items-center gap-1.5'>
                                 <div className='flex flex-row items-center gap-1.5'>
                                   <BanknoteArrowUp/> 
@@ -191,10 +211,8 @@ function NalogKartica({nalozi}) {
                                 <ItemDescription className='text-xl text-black font-bold'>
                                   {p.dodatnoZaNaplatuProizvod} RSD
                                 </ItemDescription> 
-                              </div>:
-                              null
-                            }
-                            <div className='bg-blue-100 rounded-xl p-3 flex flex-col gap-2'>
+                              </div>
+                            <div className='bg-blue-100 rounded-xl p-3 flex flex-col gap-2 w-full'>
                               <ItemTitle className='font-medium md:text-xl text-base text-nowrap'>
                                 Opis dodatne naplate za proizvod*
                               </ItemTitle>
@@ -203,6 +221,8 @@ function NalogKartica({nalozi}) {
                               </ItemDescription>
                             </div>
                           </section>
+                          : null
+                          }
 
                           <div>
                             {p.stanjeNaloga}
@@ -285,14 +305,17 @@ function NalogKartica({nalozi}) {
                           </div>
                           : null
                         }
-                        <div className='bg-blue-100 rounded-xl p-3 flex flex-col gap-2'>
-                          <ItemTitle className='font-medium md:text-xl text-base text-nowrap'>
-                            Napomena*
-                          </ItemTitle>
-                          <ItemDescription className='md:text-base text-sm h-auto'>
-                            {p.napomena}
-                          </ItemDescription>
-                        </div>
+
+                        {p.napomena && 
+                          <div className='bg-blue-100 rounded-xl p-3 flex flex-col gap-2'>
+                            <ItemTitle className='font-medium md:text-xl text-base text-nowrap'>
+                              Napomena*
+                            </ItemTitle>
+                            <ItemDescription className='md:text-base text-sm h-auto'>
+                              {p.napomena}
+                            </ItemDescription>
+                          </div>
+                        }
                       
                         {p.dodatnaCena != 0 ?
                           <div className='flex flex-row items-center gap-1.5'>
@@ -308,6 +331,7 @@ function NalogKartica({nalozi}) {
                           </div> : null
                         }
 
+                      {p.dodatnaCenaNapomena &&
                         <div className='bg-blue-100 rounded-xl p-3 flex flex-col gap-2'>
                           <ItemTitle className='font-medium md:text-xl text-base text-nowrap'>
                             Napomena za dodatnu cenu*
@@ -316,6 +340,7 @@ function NalogKartica({nalozi}) {
                             {p.dodatnaCenaNapomena}
                           </ItemDescription>
                         </div>
+                      }
                         
                       </div>
                     )
@@ -323,14 +348,42 @@ function NalogKartica({nalozi}) {
                     
                 
                   <section className='flex flex-col items-start gap-2 mt-2 p-3'>
-                    <div className='flex flex-row items-end gap-1.5'>
-                      <ItemTitle className='text-lg'>
-                        Ukupno za naplatu:
-                      </ItemTitle>
-                      <ItemTitle className='text-2xl'>
-                        {nalozi.ukupnaCena} RSD
-                      </ItemTitle>
+                    <div className='flex flex-row gap-2'>
+                      <div className='flex flex-row items-end gap-1.5'>
+                        <ItemTitle className='text-lg'>
+                          Ukupno za naplatu:
+                        </ItemTitle>
+                        <ItemTitle className='text-2xl'>
+                          {nalozi.ukupnaCena} RSD |
+                        </ItemTitle>
+                      </div>
+                      {nalozi.placeno ? 
+                        <div>
+                          <ItemTitle className='text-2xl'>
+                            Placeno
+                          </ItemTitle>
+                        </div>
+                      : 
+                        <div>
+                          <ItemTitle className='text-2xl'>
+                            Nije placeno
+                          </ItemTitle>
+                        </div>
+                      }
                     </div>
+                    {nalozi.stanjeNaloga === 'nijeUradjen' ?
+                      <div>
+                        <ItemTitle>
+                          Nalog nije uradjen
+                        </ItemTitle>
+                      </div>
+                    : 
+                      <div>
+                        <ItemTitle>
+                          Uradjen nalog!
+                        </ItemTitle>
+                      </div>
+                    }
                     <div className='flex flex-row items-end gap-1.5'>
                       <ItemTitle>
                         Datum:
@@ -391,6 +444,40 @@ function NalogKartica({nalozi}) {
                     <p>Izbriši nalog</p>
                   </TooltipContent>
                 </Tooltip>
+
+                {nalozi.placeno ? 
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button onClick={()=> {
+                        handleNaloziPromenaPlacanjaNijePlaceno(nalozi._id); 
+                        toast('Promena plaćanja u nije plaćeno!', { position: "bottom-right" })
+                      }} variant="ghost" size="icon" className="rounded-full cursor-pointer hover:bg-gray-300">
+                        <CircleDollarSign />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Promeni plaćanje u nije plaćeno</p>
+                    </TooltipContent>
+                  </Tooltip>
+                : 
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button onClick={()=> {
+                        handleNaloziPromenaPlacanjaPlaceno(nalozi._id);
+                        toast('Plaćeno!', { position: "bottom-right" })
+                      }} 
+                      variant="ghost" size="icon" className="rounded-full cursor-pointer hover:bg-gray-300">
+                        <CircleDollarSign />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Promeni plaćanje u plaćeno</p>
+                    </TooltipContent>
+                  </Tooltip>
+                }
+
+                
+                
               
               </ItemActions>
              </main>

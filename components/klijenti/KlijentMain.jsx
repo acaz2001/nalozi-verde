@@ -4,6 +4,7 @@ import FliterDugmeUredjeniNalozi from './FliterDugmeUredjeniNalozi'
 import KlijentNaloziContainer, { KlijentKabineNaloziContainer } from './KlijentNaloziContainer'
 import Kalendar2 from '../Kalendar2'
 import UkupanBrojNalogaZaMesec from '../UkupanBrojNalogaZaMesec'
+import UkupnaZaradaOdNalogaZaMesec from '../smallUi/UkupnaZaradaOdNalogaZaMesec'
 
 function KlijentMain({klijentNalozi, kabineNalozi}) {
     const [aktivnostDugmeta, setAktivnostDugmeta] = React.useState(true)
@@ -28,6 +29,7 @@ function KlijentMain({klijentNalozi, kabineNalozi}) {
         <Kalendar2 />
       </div>
       <UkupanBrojNalogaZaMesec tekst={'Ukupan broj naloga za mesec'} nalozi={sviNalozi} brojNaloga={sviNalozi.length}/>
+      <UkupnaZaradaOdNalogaZaMesec nalozi={sviNalozi} tekst={'Cena svih uradjenih naloga za mesec:'} valuta={'RSD'}/>
       <KlijentNaloziContainer nalozi={klijentNalozi} aktivnostDugmeta={aktivnostDugmeta}/>
       <KlijentKabineNaloziContainer nalozi={kabineNalozi} aktivnostDugmeta={aktivnostDugmeta}/>
     </div>

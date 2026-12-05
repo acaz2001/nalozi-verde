@@ -144,10 +144,43 @@ export async function naloziPromenaStanjaNalogaNijeUradjen(id) {
       
       return NextResponse.json({ message: "Task updated successfully" }, { status: 200 });
 
-    } catch(error) {
-      console.error("Error updating task:", error);
+    } 
+    catch(error) {
+      // console.error("Error updating task:", error);
       return NextResponse.json({ error: "Failed to update task" }, { status: 500 });
     }
+}
+
+export async function naloziPromenaPlacanjaPlaceno(id) {
+  try {
+    await dbConnect();
+    await Nalozi.findByIdAndUpdate(id,{placeno: "true"})
+    revalidatePath('/nalozi')
+    return NextResponse.json({ message: `Uspesno placen nalog ${id}` }, { status: 200 });
+
+  }
+
+  catch(error) {
+      // console.error("Error updating task:", error);
+      return NextResponse.json({ error: `Greska pri placanju naloga ${id}` }, { status: 500 });
+    }
+  
+}
+
+export async function naloziPromenaPlacanjaNijePlaceno(id) {
+  try {
+    await dbConnect();
+    await Nalozi.findByIdAndUpdate(id,{placeno: "false"})
+    revalidatePath('/nalozi')
+    return NextResponse.json({ message: `Uspesno promenjeno placanje naloga ${id}` }, { status: 200 });
+
+  }
+
+  catch(error) {
+      // console.error("Error updating task:", error);
+      return NextResponse.json({ error: `Greska pri promeni placanja naloga ${id}` }, { status: 500 });
+    }
+  
 }
 
 // Get naloge po mesecima iz baze
@@ -155,12 +188,12 @@ export async function getNaloziPoMesecima() {
   try {
     await dbConnect()
     let regex = new RegExp(mesec,"i");
-    const nalozi = await Nalozi.find({datum: regex, stanjeNaloga: 'uradjen'})
-    const kabineNalozi = await KabineNalozi.find({datum: regex, stanjeNaloga: 'uradjen'})
+    const nalozi = await Nalozi.find({datum: regex, stanjeNaloga: 'uradjen'}).sort({ datum: -1});
+    const kabineNalozi = await KabineNalozi.find({datum: regex, stanjeNaloga: 'uradjen'}).sort({ datum: -1});
     // const array = ["a", "b", "c"]
     const sviNalozi = nalozi.concat(kabineNalozi)
   
-    return NextResponse.json(sviNalozi, console.log('sviNalozi ser', sviNalozi),
+    return NextResponse.json((sviNalozi),
      { message: "getNaloziPoMesecima uspesno"}, {status: 200})
   }
   catch(error) {
@@ -174,7 +207,7 @@ export async function sviNaloziPoMesecu(mesecArg) {
   try {
     await dbConnect();
     let regex = new RegExp(mesecArg,"i");
-    const nalozi = await Nalozi.find({datum: regex});
+    const nalozi = await Nalozi.find({datum: regex}).sort({ datum: -1});
 
     return NextResponse.json(nalozi,{ message: "getNaloziPoMesecima uspesno"}, {status: 200})
   }

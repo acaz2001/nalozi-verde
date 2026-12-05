@@ -58,7 +58,7 @@ function Header() {
             <section className='flex flex-row items-center  bg-[#191b1d] rounded-4xl'>
                 {stranice.map((stranica)=> (
                     
-                        <Link key={stranica.label} id={stranica.label} href={stranica.href} className=''>
+                        <Link key={stranica.label} id={stranica.label} href={stranica.href} className='' prefetch={true}>
                             <Button className={`md:text-base text-xs cursor-pointer p-6 h-13 bg-transparent hover:bg-[#ddd7fd] hover:text-black rounded-4xl ${pathname.startsWith(stranica.value)  ? 'bg-white text-black transition-all duration-300' : ''}`}>
                                 {stranica.label}
                             </Button>

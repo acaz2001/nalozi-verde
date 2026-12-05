@@ -33,7 +33,7 @@ export default async function Nalozi(props) {
             <div className="max-w-[1650px] mx-auto">
                 <div className="flex flex-row justify-between md:p-5 p-5 items-end md:gap-5 gap-5">
                 <div className="flex flex-col items-start gap-2.5 z-50 w-full">
-                    <label for="name">Pretraži nalog:</label>
+                    <label htmlFor="name">Pretraži nalog:</label>
                         <Search placeholder={"Pretraži nalog po imeni ili br. telefona..."} />
 
                     

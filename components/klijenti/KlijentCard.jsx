@@ -62,7 +62,7 @@ console.log("KLIJENTCARDL:", klijent);
                     <section className='flex flex-row justify-between w-full gap-6'>
                         <ItemContent className={`p-5 gap-2 rounded-2xl ${klijent.vrstaNaloga === 'fizickoLice' ? 'bg-[#f8f8f8]' : 'bg-blue-100'} `}>
                             <div className='mt-2'>
-                                <ItemTitle className='text-[15px] text-gray-500'>Broj telefona: 0{klijent.telefon}</ItemTitle>
+                                <ItemTitle className='text-[15px] text-gray-500'>Broj telefona: {klijent.telefon}</ItemTitle>
                             </div>
                             <div className='flex flex-row gap-2 items-center'>
                                 <ItemTitle className='md:text-[34px] text-[28px] text-black font-bold'>{klijent.ime}</ItemTitle>

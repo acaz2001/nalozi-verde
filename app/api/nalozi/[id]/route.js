@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import dbConnect from "../../../../lib/db";
 import Nalozi from "../../../../lib/models/Nalozi";
+import { revalidatePath } from "next/cache";
 
 
 
@@ -51,7 +52,9 @@ export async function DELETE(request, {params}) {
         const { id } = await params;
         await dbConnect();
         await Nalozi.findByIdAndDelete(id);
+        revalidatePath('/nalozi', 'page')
         return NextResponse.json({ message: "Task deleted" }, { status: 200 });
+        
     } catch (error) {
         console.error("Error deleting task:", error);
         return NextResponse.json({ error: "Failed to delete task" }, { status: 500 });
