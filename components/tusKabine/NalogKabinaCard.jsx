@@ -1,7 +1,6 @@
 'use client'
 import React, { useState } from 'react'
-import { BanknoteArrowUp, Check, X, Pencil, Ban, CircleUserRound,ChevronDownIcon, PencilRuler  } from "lucide-react"
-
+import { BanknoteArrowUp, Check, X, Pencil, Ban, CircleUserRound,ChevronDownIcon, PencilRuler, CircleDollarSign  } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Item,
@@ -14,6 +13,7 @@ import {
 import { maxLength } from 'zod'
 import Link from 'next/link'
 import { promenaStanjaNaloga, promenaStanjaNalogaNijeUradjen } from '../../actions/action'
+import {kabineNaloziPromenaPlacanjaPlaceno, kabineNaloziPromenaPlacanjaNijePlaceno} from "../../actions/kabine/action"
 import {
   Tooltip,
   TooltipContent,
@@ -24,6 +24,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "../ui/collapsible"
+import { toast } from 'sonner'
 
 
 const people = [
@@ -70,6 +71,15 @@ function NalogKabinaCard({nalozi}) {
   const handlePromenaStanjaNalogaNijeUradjen = async(id) => {
     await promenaStanjaNalogaNijeUradjen(id)
   }
+
+    const handleNaloziPromenaPlacanjaNijePlaceno = async(id) => {
+      await kabineNaloziPromenaPlacanjaNijePlaceno(id)
+    }
+  
+    const handleNaloziPromenaPlacanjaPlaceno = async(id) => {
+      await kabineNaloziPromenaPlacanjaPlaceno(id);
+  
+    }
 
   //const gotovNalog = async()
 
@@ -182,6 +192,20 @@ function NalogKabinaCard({nalozi}) {
                   </section>
 
 
+                  {nalozi.placeno ? 
+                    <div>
+                      <ItemTitle className='text-2xl'>
+                        Placeno
+                      </ItemTitle>
+                    </div>
+                  : 
+                    <div>
+                      <ItemTitle className='text-2xl'>
+                        Nije placeno
+                      </ItemTitle>
+                    </div>
+                  }
+
                   <section className='flex flex-col gap-1 mt-2'>
                     <div className='flex gap-2'>
                       {nalozi.stanjeNaloga === 'uradjen' ? 
@@ -247,6 +271,37 @@ function NalogKabinaCard({nalozi}) {
                     <p>Izbriši nalog</p>
                   </TooltipContent>
                 </Tooltip>
+
+                {nalozi.placeno ? 
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button onClick={()=> {
+                        handleNaloziPromenaPlacanjaNijePlaceno(nalozi._id); 
+                        toast('Promena plaćanja u nije plaćeno!', { position: "bottom-right" })
+                      }} variant="ghost" size="icon" className="rounded-full cursor-pointer hover:bg-gray-300">
+                        <CircleDollarSign />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Promeni plaćanje u nije plaćeno</p>
+                    </TooltipContent>
+                  </Tooltip>
+                : 
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button onClick={()=> {
+                        handleNaloziPromenaPlacanjaPlaceno(nalozi._id);
+                        toast('Plaćeno!', { position: "bottom-right" })
+                      }} 
+                      variant="ghost" size="icon" className="rounded-full cursor-pointer hover:bg-gray-300">
+                        <CircleDollarSign />
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Promeni plaćanje u plaćeno</p>
+                    </TooltipContent>
+                  </Tooltip>
+                }
                   
                   
                 

@@ -23,7 +23,8 @@ const stranice = [
     {label:"Novi Nalog",href:"/novi-nalog", value: "/novi-nalog"},
     {label:"Nalozi",href:`/nalozi?query=${mesec}`, value: "/nalozi"},
     {label:"Tuš kabine",href:`/tus-kabine-nalozi?query=${mesec}`, value: "/tus-kabine-nalozi"},
-    {label:"Klijenti",href:`/klijenti`, value: "/klijenti"}
+    {label:"Klijenti",href:`/klijenti`, value: "/klijenti"},
+    {label:"Tabela Cena",href:`/tabela-cena`, value: "/tabela-cena"},
 ]
 
 function Header() {

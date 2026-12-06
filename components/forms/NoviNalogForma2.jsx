@@ -74,6 +74,8 @@ export const NoviNalog2 = ({klijenti} ) => {
     resetField,
     handleSubmit,
   } = useFormContextCreateCourse()
+
+  
   const formData = watch()
   //   console.log('formData', formData)
   //   console.log('errors', errors)
@@ -1392,6 +1394,7 @@ const Ram = ({izabraniProizvodi, setIzabraniProizvodi}) => {
   
   console.log("CENA RAMAL:");
   
+  console.log("Izabrani", izabraniProizvodi);
   
 
   useEffect(() => {

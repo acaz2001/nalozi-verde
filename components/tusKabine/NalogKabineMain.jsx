@@ -26,7 +26,7 @@ function NalogKabineMain({kabineNalozi, query, query2}) {
       <FliterDugmeUredjeniNalozi setAktivnostDugmeta={handleAktivnostDugmeta}/>
       <UkupanBrojNalogaZaMesec nalozi={kabineNalozi} query={query} tekst={"Ukupan broj naloga za mesec"}/>
       <UkupanBrojNeUradjenihNalogaZaMesec nalozi={kabineNalozi} tekst={"Ukupan broj ne uradjenih naloga za mesec:"} />
-      <UkupnaZaradaOdNalogaZaMesec nalozi={kabineNalozi} tekst={"Ukupna zarada od naloga za ovaj mesec:"} valuta={"€"}/>
+      <UkupnaZaradaOdNalogaZaMesec nalozi={kabineNalozi} tekst={"Ukupna zarada od naloga za ovaj mesec:"} valuta={"EUR"}/>
       <NalogKabinaContainer nalozi={kabineNalozi} query={query} query2={query2}
        aktivnostDugmeta={aktivnostDugmeta}/>
     </div>

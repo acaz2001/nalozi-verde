@@ -153,7 +153,8 @@ function TusKabineNoviNalog() {
         cena: ukupnaCenaKabine,
         dodatniTroskovi: 0,
         dodatniTroskoviNapomena: '',
-        stanjeNaloga: 'nijeUradjen'
+        stanjeNaloga: 'nijeUradjen',
+        placeno: false
 
     }})
     const {
@@ -638,48 +639,73 @@ function TusKabineNoviNalog() {
               )}
             />
           </div>
+
           <div className='hidden'>
-          
-          <Controller
-              name="stanjeNaloga"
-              control={form.control}
+            <Controller
+                name="stanjeNaloga"
+                control={form.control}
+                render={({ field, fieldState }) => (
+                  <Field
+                    data-invalid={fieldState.invalid}
+                  >
+                    <FieldContent>
+                      <FieldLabel htmlFor="form-rhf-select-stanjeNaloga">
+                        Boja okova:
+                      </FieldLabel>
+                      <FieldDescription>
+                        Izaberi boju okova.
+                      </FieldDescription>
+                      {fieldState.invalid && (
+                        <FieldError errors={[fieldState.error]} />
+                      )}
+                    </FieldContent>
+                    <Select
+                      name={field.name}
+                      value={'nijeUradjen'}
+                      onValueChange={field.onChange}
+                    >
+                      <SelectTrigger
+                        id="form-rhf-select-stanjeNaloga"
+                        aria-invalid={fieldState.invalid}
+                        className="min-w-[120px]"
+                      >
+                        <SelectValue placeholder="Izaberi" />
+                      </SelectTrigger>
+                      <SelectContent position="item-aligned">
+                        <SelectItem value="nijeUradjen">Nije Uradjen</SelectItem>
+                        <SelectSeparator />
+                        
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                )}
+              />
+            </div>
+
+            <Controller
+              name="placeno"
+              control={control}
               render={({ field, fieldState }) => (
-                <Field
-                  data-invalid={fieldState.invalid}
-                >
+                <Field orientation="horizontal" data-invalid={fieldState.invalid}>
                   <FieldContent>
-                    <FieldLabel htmlFor="form-rhf-select-stanjeNaloga">
-                      Boja okova:
+                    <FieldLabel htmlFor="form-rhf-switch-placeno">
+                      Da li je nalog plaćen
                     </FieldLabel>
                     <FieldDescription>
-                      Izaberi boju okova.
+                      Ako je polje čekirano znači da je kupac platio nalog.
                     </FieldDescription>
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
+                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </FieldContent>
-                  <Select
+                  <Switch
+                    id="form-rhf-switch-placeno"
                     name={field.name}
-                    value={'nijeUradjen'}
-                    onValueChange={field.onChange}
-                  >
-                    <SelectTrigger
-                      id="form-rhf-select-stanjeNaloga"
-                      aria-invalid={fieldState.invalid}
-                      className="min-w-[120px]"
-                    >
-                      <SelectValue placeholder="Izaberi" />
-                    </SelectTrigger>
-                    <SelectContent position="item-aligned">
-                      <SelectItem value="nijeUradjen">Nije Uradjen</SelectItem>
-                      <SelectSeparator />
-                      
-                    </SelectContent>
-                  </Select>
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    aria-invalid={fieldState.invalid}
+                  />
                 </Field>
               )}
             />
-            </div>
 
             <div>
               <Controller
