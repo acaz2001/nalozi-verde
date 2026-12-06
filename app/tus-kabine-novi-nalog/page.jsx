@@ -1,3 +1,4 @@
+
 import React from 'react'
 import TusKabineNoviNalog from '../../components/forms/TusKabineNoviNalog'
 import Link from 'next/link'
@@ -9,13 +10,15 @@ import {
 } from "../../components/ui/card"
 import moment from 'moment';
 
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 const date = moment();
 moment.locale('sr')
 const datum = date.format("MMMM DD YYYY")
 const mesec = date.format("MMMM")
 
-function TusKabinePage() {
+export default function TusKabineNoviNalogPage() {
   return (
     <div className='w-full'>
         <main className='max-w-[1650px] mx-auto px-5'>
@@ -30,18 +33,16 @@ function TusKabinePage() {
                     </CardDescription>
                 </CardHeader>
               </div>
-              <Link href={`/tus-kabine-nalozi?query=${mesec}`} >
+              <Link href={`/tus-kabine-nalozi?query=${mesec}`} prefetch={true}>
                 <Button className='cursor-pointer'>
                   Svi nalozi za tuš kabine.
                 </Button>
               </Link>
             </section>
             <div className='mt-15 mb-5'>
-              <TusKabineNoviNalog></TusKabineNoviNalog>
+              <TusKabineNoviNalog/>
             </div>
         </main>
     </div>
   )
 }
-
-export default TusKabinePage

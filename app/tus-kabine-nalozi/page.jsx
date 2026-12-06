@@ -1,4 +1,4 @@
-import React, { Suspense } from "react"
+import React from "react"
 import Search from "../../components/Search"
 import Link from "next/link";
 import { Button } from "../../components/ui/button";
@@ -28,7 +28,7 @@ async function getPosts() {
 }
 
 
-async function TusKabineNaloziPage(props) {
+export default async function TusKabineNaloziPage(props) {
   const searchParams = await props.searchParams;
   //const query = `${searchParams?.query}&${searchParams?.pretraga}`;
   const query = searchParams?.query;
@@ -44,19 +44,15 @@ async function TusKabineNaloziPage(props) {
         <div className="flex flex-row justify-between p-5 items-end">
           <div className="flex flex-col items-start gap-2.5">
             <label htmlFor="name">Pretraži nalog:</label>
-            <Suspense fallback='Loading'>
               <Search placeholder={"Pretraži nalog po imeni ili br. telefona..."} />
-            </Suspense>
           </div>
           <div className="flex flex-row items-center gap-2">
             <h1 className="w-full text-nowrap md:block hidden">Izaberi datum:</h1>
-            <Suspense fallback='Loading'>
               <Kalendar2/>
-            </Suspense>
           </div>
         </div>
         <div className="pl-5 mb-5">  
-          <Link href={'/tus-kabine-novi-nalog'}>
+          <Link href={'/tus-kabine-novi-nalog'} prefetch={false}>
               <Button className="cursor-pointer">
                   Napravi novi nalog za tuš kabinu.
               </Button>
@@ -71,7 +67,6 @@ async function TusKabineNaloziPage(props) {
 }
 
 
-export default TusKabineNaloziPage
 
 
 
