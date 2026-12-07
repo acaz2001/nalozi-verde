@@ -82,28 +82,31 @@ function TabelaCenaMain({podaci}) {
   
 
   return (
-    <Table className='flex flex-col'>
+    <Table className='flex flex-col rounded-sm'>
       <TableHeader className='w-full'>
-        <TableRow className='flex flex-row justify-between w-full'>
-          <TableHead className="w-[10%] ">Ime</TableHead>
-          <TableHead className='w-[50%]'>Obrade</TableHead>
-          <TableHead className='w-[50%]'>Usluga</TableHead>
-          <TableHead className='w-[50%]'>Rupe</TableHead>
-          <TableHead className="text-right w-[10%]">Podesavanja</TableHead>
+        <TableRow className='flex flex-row justify-between w-full bg-gray-100 rounded-t-lg p-3'>
+          <TableHead className="w-[7.5%] p-0">Ime</TableHead>
+          <TableHead className='w-[43%]  p-0'>Obrade</TableHead>
+          <TableHead className='w-[43%]  p-0'>Usluga</TableHead>
+          <TableHead className='w-[35%] p-0 '>Rupe</TableHead>
+          <TableHead className="text-right w-[10%] ">Podesavanja</TableHead>
         </TableRow>
       </TableHeader>
-      <TableBody>
+      <TableBody className='rounded-b-lg border-b border-gray-600/40 bg-transparent overflow-hidden'>
         {podaci.map((invoice, index) => (
         
-            <TableRow  key={invoice._id} className='border border-amber-950 flex flex-row w-full justify-between'>
-                <TableCell className="font-medium text-wrap w-[10%] border-r border-black">{invoice.label}</TableCell> {/*ime polja */}
+            <TableRow  key={invoice._id} className='border-y border-gray-600/40 flex flex-row w-full justify-between rounded-b-lg'>
+                {/*ime polja */}
+                <TableCell className="font-medium text-wrap w-[10%] border-r border-gray-600/40 bg-gray-400/40">
+                  {invoice.label}
+                </TableCell> 
 
-                <TableCell className='flex flex-col w-[50%] border-r border-black'> {/*obrade */}
+                <TableCell className='flex flex-col w-[50%] border-r border-gray-600/40'> {/*obrade */}
                   {invoice.obrade.map((obrada, obradaIndex) => (
                     <TableCell key={obrada._id}>
                       {/* // <TableCell>{`${obrada.ime}: ${obrada.cena}`}</TableCell> */}
                       {promeniStanje && index === watchIndex ? 
-                        <TableCell >
+                        <TableCell className='p-0'>
                         {obrada.ime}:
                           <span>
                             <Input
@@ -130,7 +133,7 @@ function TabelaCenaMain({podaci}) {
                           </span>
                         </TableCell>
                       :
-                        <TableCell>{`${obrada.ime}: ${obrada.cena}`}</TableCell>
+                        <TableCell className='p-0'>{`${obrada.ime}: ${obrada.cena}`}</TableCell>
                         
                       }
                     </TableCell>
@@ -140,11 +143,11 @@ function TabelaCenaMain({podaci}) {
                 </TableCell>
 
 
-                <TableCell className='whitespace-normal flex flex-col w-[50%] border-r border-black'> {/*usluga */}
+                <TableCell className='whitespace-normal flex flex-col w-[50%] border-r border-gray-600/40'> {/*usluga */}
                   {invoice.uslugeProizvoda.map((usluga) => (
                     <TableCell key={usluga._id}>
                       {promeniStanje && index === watchIndex ? 
-                        <TableCell >
+                        <TableCell className='p-0'>
                         {usluga.ime}:
                           <span>
                              <Input
@@ -170,7 +173,7 @@ function TabelaCenaMain({podaci}) {
                           </span>
                         </TableCell>
                       :
-                        <TableCell>{`${usluga.ime}: ${usluga.cena}`}</TableCell>
+                        <TableCell className='p-0'>{`${usluga.ime}: ${usluga.cena}`}</TableCell>
                         
                       }
                     </TableCell>
@@ -178,11 +181,11 @@ function TabelaCenaMain({podaci}) {
                 </TableCell>
 
 
-                <TableCell className='whitespace-normal flex flex-col w-[50%]'> {/*rupe */}
+                <TableCell className='whitespace-normal flex flex-col w-[50%] border-r border-gray-600/40'> {/*rupe */}
                   {invoice.rupe.map((rupa) => (
                     <TableCell key={rupa._id}>
                       {promeniStanje && index === watchIndex ? 
-                        <TableCell >
+                        <TableCell className='p-0'>
                         {rupa.label}:
                           <span>
                             <Input
@@ -208,7 +211,7 @@ function TabelaCenaMain({podaci}) {
                           </span>
                         </TableCell>
                       :
-                        <TableCell>{`${rupa.label}: ${rupa.cena}`}</TableCell>
+                        <TableCell className='p-0'>{`${rupa.label}: ${rupa.cena}`}</TableCell>
                         
                       }
                     </TableCell>
@@ -216,7 +219,7 @@ function TabelaCenaMain({podaci}) {
                 </TableCell>
 
 
-                <TableCell className="text-right w-[10%] flex flex-col justify-between items-end ">
+                <TableCell className="text-right w-[10%] flex flex-col justify-between items-end border-r border-gray-600/40">
                   <DropdownMenu>
                     <DropdownMenuTrigger render={<Ellipsis size={18} className='cursor-pointer hover:bg-gray-400/20 duration-300 transition-all rounded-2xl' variant="outline" />}>
                     </DropdownMenuTrigger>

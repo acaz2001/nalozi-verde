@@ -31,9 +31,9 @@ async function TabelaCenaPage() {
   
   return (
     <div className='w-full'>
-        <main className='max-w-[1650px] mx-auto px-10'>
+        <main className='max-w-[1650px] mx-auto px-10 flex flex-col gap-15 items-center'>
             <TabelaCenaMain podaci={tabelaPodaci}/>
-
+        
             <FormProviderTabelaNapraviKolonu>
               <NovaTabela />
             </FormProviderTabelaNapraviKolonu>
