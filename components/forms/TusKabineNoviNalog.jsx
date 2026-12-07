@@ -28,6 +28,7 @@ import {
   RadioGroup,
   RadioGroupItem,
 } from "@/components/ui/radio-group"
+import { Switch } from '../ui/switch'
 import Image from 'next/image'
 import { toast } from "sonner"
 import { redirect } from 'next/navigation'
@@ -684,7 +685,7 @@ function TusKabineNoviNalog() {
 
             <Controller
               name="placeno"
-              control={control}
+              control={form.control}
               render={({ field, fieldState }) => (
                 <Field orientation="horizontal" data-invalid={fieldState.invalid}>
                   <FieldContent>
