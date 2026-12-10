@@ -219,7 +219,7 @@ function NalogKabinaCard({nalozi}) {
                   </section>
               </ItemContent>
 
-              <ItemActions className='bg-[#f6f1ff] rounded-2xl px-5 flex flex-row items-center justify-center'>
+              <ItemActions className='bg-[#f6f1ff] rounded-2xl px-5 flex md:flex-col md:gap-8 gap-4 flex-row items-center justify-center md:justify-start md:pt-8'>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Link href={`/tus-kabine-nalozi/${nalozi._id}`} target="_blank">

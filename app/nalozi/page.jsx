@@ -19,8 +19,8 @@ export default async function Nalozi(props) {
   //const currentPage = Number(searchParams?.page) || 1;
 
   async function fetchSviNaloziPoMesecu() {
-    const res = await sviNaloziPoMesecu(query);
-    return res.json();
+    const res = await sviNaloziPoMesecu(query); 
+    return res.json()
   }
 
     // const nalozi =  await getPosts(); // nalozi je array of objects

@@ -2,6 +2,7 @@
 import React from 'react'
 import { useFieldArray, Controller } from 'react-hook-form'
 import {useFormProviderTabelaNapraviKolonu} from './tabelaFormSetup'
+import { obrada, proizvodi, usluge, rupe } from '@/lib/constants'
 
 import {
   Card,
@@ -16,6 +17,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  SelectSeparator
 } from "@/components/ui/select"
 import { Input } from "../../ui/input"
 import {
@@ -66,7 +68,8 @@ export default function NovaTabela() {
     //   console.log("Form data: "+ JSON.stringify(data))
     }
 
-
+    
+    
 
   return (
     <Card className="w-full">
@@ -90,21 +93,38 @@ export default function NovaTabela() {
                     }}
                     control={control}
                     render={({ field, fieldState }) => (
-                        <Field data-invalid={fieldState.invalid}>
-                            <div className='flex flex-col items-start gap-1.5'>
+                        <Field data-invalid={fieldState.invalid} className='w-full'>
+                            <div className='flex flex-col items-start gap-1.5 w-full'>
                                 <FieldLabel htmlFor="form-rhf-input-label">
                                     Naziv proizvoda
                                 </FieldLabel>
                                 <FieldDescription>
                                     Unesi naziv polje je obavezno
                                 </FieldDescription>
-                                <Input
-                                {...field}
-                                id="form-rhf-input-label"
-                                aria-invalid={fieldState.invalid}
-                                placeholder="Unesi neko ime"
-                                type='text'
-                                />
+                                
+                                <Select
+                                    name={field.name}
+                                    value={field.value}
+                                    onValueChange = {field.onChange}
+                                    //onValueChange={(value) => {setSelectedValue1(String(value))}}
+                                    
+                                    >
+                                    <SelectTrigger
+                                        id="form-rhf-select-label"
+                                        aria-invalid={fieldState.invalid}
+                                        className="min-w-[120px]"
+                                    >
+                                        <SelectValue placeholder="Izaberi" />
+                                    </SelectTrigger>
+                                    <SelectContent position="item-aligned">
+                                        <SelectSeparator />
+                                        {proizvodi.map((model) => (
+                                        <SelectItem key={model.value} value={model.value} >
+                                            {model.label}
+                                        </SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
                             </div>
                         </Field>
                     )} 
@@ -209,17 +229,32 @@ export function Obrade () {
                                     name={`obrade.${obradeIndex}.ime`}
                                     render={({ field, fieldState  }) => (
                                         <Field data-invalid={fieldState.invalid} className='md:gap-3 gap-1'>
-                                        <FieldLabel htmlFor="form-rhf-input-obrade-ime">
+                                        <FieldLabel htmlFor={`form-rhf-select-obrade.${obradeIndex}.ime`}>
                                                 {`Unesi ime obrade za proizvod ${obradeIndex+1}`}
                                         </FieldLabel>
-                                        <Input
-                                            {...field}
-                                            id="form-rhf-input-obrade-ime"
-                                            aria-invalid={fieldState.invalid}
-                                            placeholder="Unesi naziv obrade"
-                                            type="text"
-                                            onChange={field.onChange}
-                                            />
+                                        <Select
+                                            name={field.name}
+                                            value={field.value}
+                                            onValueChange = {field.onChange}
+                                            //onValueChange={(value) => {setSelectedValue1(String(value))}}
+                                            
+                                            >
+                                            <SelectTrigger
+                                                id={`form-rhf-select-obrade.${obradeIndex}.ime`}
+                                                aria-invalid={fieldState.invalid}
+                                                className="min-w-[120px]"
+                                            >
+                                                <SelectValue placeholder="Izaberi" />
+                                            </SelectTrigger>
+                                            <SelectContent position="item-aligned">
+                                                <SelectSeparator />
+                                                {obrada.map((model) => (
+                                                <SelectItem key={model.value} value={model.value} >
+                                                    {model.label}
+                                                </SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
                                             <FieldDescription>
                                                 Unesi ime obrade obavezno polje
                                             </FieldDescription>
@@ -320,6 +355,7 @@ export function UslugaProizvoda () {
     control,
     })
 
+    
 
     return (
         <div className='w-full'>
@@ -348,17 +384,32 @@ export function UslugaProizvoda () {
                                     name={`uslugeProizvoda.${uslugeProizvodaIndex}.ime`}
                                     render={({ field, fieldState  }) => (
                                         <Field data-invalid={fieldState.invalid} className='md:gap-3 gap-1'>
-                                        <FieldLabel htmlFor="form-rhf-input-uslugeProizvoda-ime">
+                                        <FieldLabel htmlFor={`uslugeProizvoda.${uslugeProizvodaIndex}.ime`}>
                                                 {`Unesi ime usluge za proizvod ${uslugeProizvodaIndex+1}`}
                                         </FieldLabel>
-                                        <Input
-                                            {...field}
-                                            id="form-rhf-input-uslugeProizvoda-ime"
-                                            aria-invalid={fieldState.invalid}
-                                            placeholder="Unesi naziv usluge"
-                                            type="text"
-                                            onChange={field.onChange}
-                                            />
+                                        <Select
+                                            name={field.name}
+                                            value={field.value}
+                                            onValueChange = {field.onChange}
+                                            //onValueChange={(value) => {setSelectedValue1(String(value))}}
+                                            
+                                            >
+                                            <SelectTrigger
+                                                id={`uslugeProizvoda.${uslugeProizvodaIndex}.ime`}
+                                                aria-invalid={fieldState.invalid}
+                                                className="min-w-[120px]"
+                                            >
+                                                <SelectValue placeholder="Izaberi" />
+                                            </SelectTrigger>
+                                            <SelectContent position="item-aligned">
+                                                <SelectSeparator />
+                                                {usluge.map((model) => (
+                                                <SelectItem key={model.value} value={model.value} >
+                                                    {model.ime}
+                                                </SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
                                             <FieldDescription>
                                                 Unesi naziv usluge obavezno polje
                                             </FieldDescription>
@@ -457,6 +508,11 @@ export function Rupe () {
     control,
     })
 
+    const rupeProizvodi= rupe;
+
+    console.log('rupeProizvodi', rupeProizvodi);
+    
+
 
     return (
         <div className='w-full'>
@@ -488,14 +544,29 @@ export function Rupe () {
                                         <FieldLabel htmlFor="form-rhf-input-rupe-label">
                                                 {`Unesi ime rupe za proizvod ${rupeIndex+1}`}
                                         </FieldLabel>
-                                        <Input
-                                            {...field}
-                                            id="form-rhf-input-rupe-label"
-                                            aria-invalid={fieldState.invalid}
-                                            placeholder="Unesi naziv rupe"
-                                            type="text"
-                                            onChange={field.onChange}
-                                            />
+                                        <Select
+                                            name={field.name}
+                                            value={field.value}
+                                            onValueChange = {field.onChange}
+                                            //onValueChange={(value) => {setSelectedValue1(String(value))}}
+                                            
+                                            >
+                                            <SelectTrigger
+                                                id={`rupe.${rupeIndex}.label`}
+                                                aria-invalid={fieldState.invalid}
+                                                className="min-w-[120px]"
+                                            >
+                                                <SelectValue placeholder="Izaberi" />
+                                            </SelectTrigger>
+                                            <SelectContent position="item-aligned">
+                                                <SelectSeparator />
+                                                {rupeProizvodi.map((model) => (
+                                                <SelectItem key={model.value} value={model.value} >
+                                                    {model.ime}
+                                                </SelectItem>
+                                                ))}
+                                            </SelectContent>
+                                        </Select>
                                             <FieldDescription>
                                                 Unesi naziv rupe obavezno polje
                                             </FieldDescription>

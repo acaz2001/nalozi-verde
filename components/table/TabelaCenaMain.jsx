@@ -34,24 +34,18 @@ function TabelaCenaMain({podaci}) {
   const [promeniStanje, setPromeniStanje] = useState(false)
   const [watchIndex, setWatchIndex] = useState(null)
 
-  const [test, setTest] = useState({})
 
-
-  
-  
   const handleUpdateProizvodaTabela = async(id,data) => {
     await updateProizvodaTabela(id,data);
   }
 
   
-
   const handlePromene = function(index) {
     setPromeniStanje((prev) => !prev)
     setData(podaci[index]);
     setWatchIndex(index)
   }
 
-  
 
   const handleSubmitForm = function(id,data) {
     handleUpdateProizvodaTabela(id,data);
@@ -64,17 +58,10 @@ function TabelaCenaMain({podaci}) {
       await deleteKolonaTabele(id);
   }
 
-
-  const obj = { France: "Paris", England: "London" };
-
-  for (const [country, capital] of Object.entries(obj)) {
-  console.log('cc',country, capital);
-  }
   
   
   console.log('izabraniIdTabele', izabraniIdTabele);
   
-  console.log("test",test);
   console.log('data', data);
   
   console.log("podaci", podaci[0].obrade[0].cena);
@@ -85,23 +72,23 @@ function TabelaCenaMain({podaci}) {
     <Table className='flex flex-col rounded-sm'>
       <TableHeader className='w-full'>
         <TableRow className='flex flex-row justify-between w-full bg-gray-100 rounded-t-lg p-3'>
-          <TableHead className="w-[7.5%] p-0">Ime</TableHead>
-          <TableHead className='w-[43%]  p-0'>Obrade</TableHead>
-          <TableHead className='w-[43%]  p-0'>Usluga</TableHead>
-          <TableHead className='w-[35%] p-0 '>Rupe</TableHead>
+          <TableHead className="md:w-[75px] md:min-w-[60px] md:max-w-[75px] p-0">Ime</TableHead>
+          <TableHead className='md:w-[458px] md:max-w-[460px] md:min-w-[232px] p-0'>Obrade</TableHead>
+          <TableHead className='md:w-[458px] md:max-w-[460px] md:min-w-[232px] p-0'>Usluga</TableHead>
+          <TableHead className='md:w-[458px] md:max-w-[460px] md:min-w-[232px] p-0 '>Rupe</TableHead>
           <TableHead className="text-right w-[10%] ">Podesavanja</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody className='rounded-b-lg border-b border-gray-600/40 bg-transparent overflow-hidden'>
         {podaci.map((invoice, index) => (
         
-            <TableRow  key={invoice._id} className='border-y border-gray-600/40 flex flex-row w-full justify-between rounded-b-lg'>
+            <TableRow  key={invoice._id} className='border-y border-gray-600/40 flex flex-row w-full justify-between'>
                 {/*ime polja */}
-                <TableCell className="font-medium text-wrap w-[10%] border-r border-gray-600/40 bg-gray-400/40">
+                <TableCell className="font-medium text-wrap md:w-[75px] md:min-w-[60px] md:max-w-[75px] border-r border-gray-600/40 bg-gray-400/40">
                   {invoice.label}
                 </TableCell> 
 
-                <TableCell className='flex flex-col w-[50%] border-r border-gray-600/40'> {/*obrade */}
+                <TableCell className='flex flex-col md:w-[458px] md:max-w-[460px] md:min-w-[232px] border-r border-gray-600/40'> {/*obrade */}
                   {invoice.obrade.map((obrada, obradaIndex) => (
                     <TableCell key={obrada._id}>
                       {/* // <TableCell>{`${obrada.ime}: ${obrada.cena}`}</TableCell> */}
@@ -133,7 +120,9 @@ function TabelaCenaMain({podaci}) {
                           </span>
                         </TableCell>
                       :
-                        <TableCell className='p-0'>{`${obrada.ime}: ${obrada.cena}`}</TableCell>
+                        <TableCell className='p-0 '>
+                          {`${obrada.ime}: ${obrada.cena}`}
+                        </TableCell>
                         
                       }
                     </TableCell>
@@ -143,7 +132,7 @@ function TabelaCenaMain({podaci}) {
                 </TableCell>
 
 
-                <TableCell className='whitespace-normal flex flex-col w-[50%] border-r border-gray-600/40'> {/*usluga */}
+                <TableCell className='whitespace-normal flex flex-col md:w-[458px] md:max-w-[460px] md:min-w-[232px] border-r border-gray-600/40'> {/*usluga */}
                   {invoice.uslugeProizvoda.map((usluga) => (
                     <TableCell key={usluga._id}>
                       {promeniStanje && index === watchIndex ? 
@@ -181,7 +170,7 @@ function TabelaCenaMain({podaci}) {
                 </TableCell>
 
 
-                <TableCell className='whitespace-normal flex flex-col w-[50%] border-r border-gray-600/40'> {/*rupe */}
+                <TableCell className='whitespace-normal flex flex-col md:w-[458px] md:max-w-[460px] md:min-w-[232px] border-r border-gray-600/40'> {/*rupe */}
                   {invoice.rupe.map((rupa) => (
                     <TableCell key={rupa._id}>
                       {promeniStanje && index === watchIndex ? 
@@ -219,23 +208,27 @@ function TabelaCenaMain({podaci}) {
                 </TableCell>
 
 
-                <TableCell className="text-right w-[10%] flex flex-col justify-between items-end border-r border-gray-600/40">
+                <TableCell className="text-right md:w-[95px] md:min-w-[90px] md:max-w-[95px] flex flex-col justify-between items-end border-r border-gray-600/40">
                   <DropdownMenu>
                     <DropdownMenuTrigger render={<Ellipsis size={18} className='cursor-pointer hover:bg-gray-400/20 duration-300 transition-all rounded-2xl' variant="outline" />}>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent>
                       <DropdownMenuGroup>
                         <DropdownMenuItem onClick={() => handlePromene(index)}>
-                          Promeni polje {index}
+                          Promeni polje
                         </DropdownMenuItem>
                         <DropdownMenuItem variant='destructive' 
                         onClick={() => toast("Da li ste sigurni da hoćeda da obrišete proizvod.",
+
                           {
                             action: {
                               label: "Potvrdi brisanje",
                               onClick: () => handleDeleteKolonaTabele(invoice._id)
-                            }
-                          }
+                            },
+                            style: {color: "white"}
+
+                          
+                          },
                         )}>
                           Obriši polje
                         </DropdownMenuItem>
@@ -244,16 +237,17 @@ function TabelaCenaMain({podaci}) {
                   </DropdownMenu>
                   
                   {promeniStanje && index === watchIndex ? 
-                  <Button variant={'secondary'} className={'cursor-pointer'} 
-                  onClick={()=> handleSubmitForm(invoice._id, data)}>
-                    Sačuvaj
-                  </Button>
+                    <div className='flex flex-col gap-3'>
+                      <Button variant={'secondary'} className={'cursor-pointer'} 
+                      onClick={()=> handleSubmitForm(invoice._id, data)}>
+                        Sačuvaj
+                      </Button>
+                      <Button variant={'destructive'} className={'cursor-pointer'} onClick={() => setPromeniStanje((prev) => !prev)}>
+                        Otkaži
+                      </Button>
+                    </div>
                   : null}
-                  {promeniStanje && index === watchIndex ? 
-                    <Button variant={'destructive'} className={'cursor-pointer'} onClick={() => setPromeniStanje((prev) => !prev)}>
-                      Otkaži
-                    </Button>
-                  : null}
+
                   
                 </TableCell>
                 
@@ -272,5 +266,52 @@ function TabelaCenaMain({podaci}) {
 }
 
 
-
 export default TabelaCenaMain
+
+
+export function TabelaRowItem ({
+  data,
+  mapOverData,
+  id,
+  label, 
+  promeniStanje, 
+  index,
+  inputType,
+  inputName,
+  inputValue,
+  inputOnChange
+}) 
+
+{
+
+ return (
+  <TableCell key={id}>
+    {promeniStanje && index === watchIndex ? 
+      <TableCell className='p-0'>
+        {label}:
+        <span>
+            <Input
+            type={inputType}
+            name={inputName}
+            value={inputValue}
+            onChange={(e) => {
+              const value = e.target.value;
+
+              setData((prev) => ({
+                ...prev,
+                uslugeProizvoda: prev.uslugeProizvoda.map((item) =>
+                  item._id === usluga._id
+                    ? { ...item, cena: value === '' ? '' : Number(value) }
+                    : item
+                ),
+              }));
+            }}
+          />
+        </span>
+      </TableCell>
+      : 
+    <TableCell className='p-0'>{`${usluga.ime}: ${usluga.cena}`}</TableCell>
+    }
+  </TableCell>
+ )
+}

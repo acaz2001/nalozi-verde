@@ -30,22 +30,12 @@ const stranice = [
 function Header() {
     const [active, setActive] = useState()
     const pathname = usePathname()
-    
+    const pathnameName = pathname.substring(1);
    
+    const stranice2 = stranice.map((stranica)=> (
+        stranica.value.substring(1)
+     ))
     
-    
-    const pathnameMarker = function(pathname) {
-        if(pathname === '/') {
-            return '/'
-        }
-        else {
-            return pathname 
-        }
-        
-        
-    }
-
-     console.log('pathname', pathnameMarker(pathname));
 
   return (
     // top-295
@@ -60,7 +50,7 @@ function Header() {
                 {stranice.map((stranica)=> (
                     
                         <Link key={stranica.label} id={stranica.label} href={stranica.href} className='' prefetch={true}>
-                            <Button className={`md:text-base text-xs cursor-pointer p-6 h-13 bg-transparent hover:bg-[#ddd7fd] hover:text-black rounded-4xl ${pathname.startsWith(stranica.value)  ? 'bg-white text-black transition-all duration-300' : ''}`}>
+                            <Button className={`md:text-base text-xs cursor-pointer p-6 h-13 bg-transparent hover:bg-[#ddd7fd] hover:text-black rounded-4xl ${pathnameName === stranica.value.substring(1)  ? 'bg-white text-black transition-all duration-300' : ''}`}>
                                 {stranica.label}
                             </Button>
                         </Link>

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import dbConnect from "../../../lib/db";
 import Nalozi from "../../../lib/models/Nalozi";
+import { revalidatePath } from "next/cache";
 
 // export async function GET() {
 //   //const filePath = await fs.readFile(process.cwd()+ '/data/nalozi.json', 'utf8');
@@ -23,7 +24,8 @@ export async function POST(request) {
     await dbConnect()
     const newTask = await request.json()
     const task = await Nalozi.create(newTask)
-    console.log("NALOZI Task:",task)
+    revalidatePath('/nalozi')
+    // console.log("NALOZI Task:",task)
     return NextResponse.json({data:task},{status:201})
   } catch(err) {
     console.log("NALOZI POST ERROR:",err)
