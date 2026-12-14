@@ -246,8 +246,8 @@ export async function getSviNaloziZaKlijenta(query, id) {
   if (query) {
     try {
       
-      const nalozi = await Nalozi.find({ime: klijent.ime, datum: regex});
-      const kabineNalozi = await KabineNalozi.find({ime: klijent.ime, datum: regex});
+      const nalozi = await Nalozi.find({ime: klijent.ime, datum: regex}).sort({ datum: -1});
+      const kabineNalozi = await KabineNalozi.find({ime: klijent.ime, datum: regex}).sort({ datum: -1});
       //const sviNalozi = nalozi.concat(kabineNalozi)
 
       return NextResponse.json([{nalozi},{kabineNalozi}],{ message: "getSviNaloziZaKlijenta uspesno"}, {status: 200})

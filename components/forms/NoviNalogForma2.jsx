@@ -100,7 +100,9 @@ export const NoviNalog2 = ({klijenti} ) => {
       }
       
       toast('Uspešno napravljen nalog.')
+      //  window.location.reload();
       redirect(`/nalozi?query=${mesec}`)
+     
       
   
       console.log("Form data: "+ JSON.stringify(data))

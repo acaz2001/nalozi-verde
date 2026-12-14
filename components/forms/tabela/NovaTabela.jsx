@@ -1,5 +1,5 @@
 'use client'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useFieldArray, Controller } from 'react-hook-form'
 import {useFormProviderTabelaNapraviKolonu} from './tabelaFormSetup'
 import { obrada, proizvodi, usluge, rupe } from '@/lib/constants'
@@ -68,7 +68,16 @@ export default function NovaTabela() {
     //   console.log("Form data: "+ JSON.stringify(data))
     }
 
+
+console.log("PRO TABELA", watch("label"));
+
+    const proizvodiLableAndValue = proizvodi.map(({label}) => label) // [{label: 'Flot 2mm', value: 'flot2mm'}, {label: 'Flot 4mm', value: 'flot4mm'}]
+    const watchLabel = watch("label"); // flot3mm
     
+    useEffect(()=>{
+        setValue("value", watchLabel)
+    },[watchLabel])
+
     
 
   return (
@@ -201,6 +210,10 @@ export function Obrade () {
     name: 'obrade',
     control,
     })
+
+    useEffect(()=>{
+        
+    },[])
 
     return (
         <div className='w-full'>

@@ -5,6 +5,7 @@ import { Button } from "../../components/ui/button";
 import Kalendar2 from "../../components/Kalendar2";
 import NalogKabineMain from "../../components/tusKabine/NalogKabineMain";
 import moment from 'moment';
+import { sviKabineNaloziPoMesecu } from "@/actions/kabine/action";
 
 
 // let date = moment();
@@ -22,10 +23,10 @@ const datum = date.format("MMMM DD YYYY")
 
 
 
-async function getPosts() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/tus-kabine-nalozi`, {method:"GET"});
-  return res.json();
-}
+// async function getPosts() {
+//   const res = await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/tus-kabine-nalozi`, {method:"GET"});
+//   return res.json();
+// }
 
 
 export default async function TusKabineNaloziPage(props) {
@@ -33,8 +34,14 @@ export default async function TusKabineNaloziPage(props) {
   //const query = `${searchParams?.query}&${searchParams?.pretraga}`;
   const query = searchParams?.query;
   const query2 = searchParams?.pretraga;
-  console.log("QUERY:" + query,query2)
-  const nalozi = await getPosts();
+
+  async function fetchSviNaloziPoMesecu() {
+    const res = await sviKabineNaloziPoMesecu(query); 
+    return res.json()
+  }
+
+  // const nalozi = await getPosts();
+  const nalozi = await fetchSviNaloziPoMesecu(query)
 
 
 

@@ -1,6 +1,7 @@
 'use client'
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { cn } from "cn";
 
 export default function UkupanBrojNeUradjenihNalogaZaMesec({tekst, className, nalozi}) {
  const searchParams = useSearchParams();
@@ -14,7 +15,7 @@ export default function UkupanBrojNeUradjenihNalogaZaMesec({tekst, className, na
   return (
     <>
       <Suspense fallback='Loading'>
-        <h1>
+        <h1 className={cn("",className)}>
             {tekst} {uradjeniNalozi.length}
         </h1>
       </Suspense>

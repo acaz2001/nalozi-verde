@@ -44,11 +44,11 @@ export const schemaNapraviTabelu = z.object({
 export const useFormCreateCourse = () =>
   useForm({
     resolver: zodResolver(schemaNapraviTabelu),
-    defaultValues: {
-      label: "Seceno Na Meru",
-      obrade: ""
+    // defaultValues: {
+    //   label: "",
+    //   obrade: ""
 
-    }
+    // }
   })
 
 /**

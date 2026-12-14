@@ -22,7 +22,6 @@ import {
 import { Ellipsis } from 'lucide-react'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
-import { id } from 'date-fns/locale'
 import { updateProizvodaTabela, deleteKolonaTabele } from '@/actions/tabela/action'
 import { toast } from 'sonner'
 

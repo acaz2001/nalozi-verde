@@ -105,10 +105,10 @@ function NalogKartica({nalozi}) {
                     / {nalozi.brojTelefona}
                   </ItemTitle>
                   <ItemTitle className='text-2xl text-gray-500 md:block hidden'>
-                    / Ukupna cena naloga: {nalozi.ukupnaCena} RSD
+                    / Ukupna cena naloga: {Math.round(nalozi.ukupnaCena)} RSD
                   </ItemTitle>
                   <ItemTitle className='text-2xl text-gray-500 md:hidden block'>
-                    / {nalozi.ukupnaCena} RSD
+                    / {Math.round(nalozi.ukupnaCena)} RSD
                   </ItemTitle>
                   {/* <ItemTitle className='text-[18px]'>{nalozi.stanjeNaloga}</ItemTitle> */}
                 </div>
@@ -262,7 +262,7 @@ function NalogKartica({nalozi}) {
                       <div key={p._id} className='flex flex-col gap-2 border border-black p-5 rounded-2xl'>
                         <div className='text-4xl font-semibold tracking-wide bg-black
                         rounded-2xl p-3 mb-3 flex flex-row justify-between text-white'>
-                          Ram {ramIndex+1}: <span>{p.cenaRama} RSD</span>
+                          Ram {ramIndex+1}: <span>{Math.round(p.cenaRama)} RSD</span>
                         </div>
                         <div className='flex flex-row gap-1.5 items-center'>
                           <ItemTitle className='font-bold md:text-xl text-base text-nowrap'>
@@ -354,7 +354,7 @@ function NalogKartica({nalozi}) {
                           Ukupno za naplatu:
                         </ItemTitle>
                         <ItemTitle className='text-2xl'>
-                          {nalozi.ukupnaCena} RSD |
+                          {Math.round(nalozi.ukupnaCena)} RSD |
                         </ItemTitle>
                       </div>
                       {nalozi.placeno ? 

@@ -20,11 +20,13 @@ function NalogMain({nalozi, query, query2}) {
 
 
   return (
-    <div className='w-full'>
+    <div >
       <FliterDugmeUredjeniNalozi setAktivnostDugmeta={handleAktivnostDugmeta}/>
-      <UkupanBrojNalogaZaMesec nalozi={nalozi} query={query} tekst={"Ukupan broj naloga za mesec"} />
-      <UkupanBrojNeUradjenihNalogaZaMesec nalozi={nalozi} tekst={"Ukupan broj ne uradjenih naloga za mesec:"} />
-      <UkupnaZaradaOdNalogaZaMesec nalozi={nalozi} tekst={"Ukupna zarada od naloga za ovaj mesec:"} valuta={"RSD"}/>
+      <section className='w-fit bg-linear-to-r from-slate-200 to-slate-50 p-5 mt-4 rounded-3xl'>
+        <UkupanBrojNalogaZaMesec nalozi={nalozi} query={query} tekst={"Ukupan broj naloga"} className={"pt-0"}/>
+        <UkupanBrojNeUradjenihNalogaZaMesec nalozi={nalozi} tekst={`Ukupan broj ne uradjenih naloga ${query}:`} />
+        <UkupnaZaradaOdNalogaZaMesec nalozi={nalozi} tekst={`Ukupna zarada ${query}:`} valuta={"RSD"} valutaClassName={"text-2xl font-medium"} className={"mt-5"}/>
+      </section>
       <NalogContainer nalozi={nalozi} query={query} query2={query2}
        aktivnostDugmeta={aktivnostDugmeta}/>
     </div>

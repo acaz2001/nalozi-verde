@@ -1,60 +1,110 @@
-import React from 'react'
 import NalogKartica from './NalogKartica'
+import React, { useEffect } from 'react';
+import { Button } from './ui/button';
+import { Pagination,PaginationContent,PaginationItem,PaginationLink,PaginationNext,PaginationPrevious, } 
+from './ui/pagination';
+
 
 function NalogContainer({nalozi,query,query2, aktivnostDugmeta}) {
+    const [currentPage, setCurrentPage] = React.useState(1);
+    const [itemsPerPage, setItemsPerPage] = React.useState(10);
 
-  const filterNalozi = nalozi.filter((word) => word.stanjeNaloga === 'nijeUradjen')
+    const filterNalozi = nalozi.filter((word) => word.stanjeNaloga === 'nijeUradjen')
 
-  if(!aktivnostDugmeta) {
-      if (query && !query2 ) {     
-                
-                    const searchCountries1 = Array.isArray(nalozi) ? nalozi.filter((data) => {
-                    return data.datum.toLowerCase().includes(query.toLowerCase() )   
-                }) : [];
-                    
-                return (
-                    <div className='z-10'>
-                        {
-                        Array.isArray(nalozi) && searchCountries1.map((nalog) => {
-                        return (
-                            <NalogKartica key={nalog._id} nalozi={nalog} />      
-                        )
-                        })}
-                    </div>
-                )
-            } 
+    const totalPagesForActiveButton = Math.ceil(filterNalozi.length / itemsPerPage);
+    const totalPagesForNonActiveButton = Math.ceil(nalozi.length / itemsPerPage);
+
+    if(!aktivnostDugmeta) {
+
+        return (
+            <div className='w-full flex flex-col items-center gap-6'>
+                <PrikazNeUradjenihNaloga query={query} query2={query2} nalozi={nalozi} currentPage={currentPage} itemsPerPage={itemsPerPage}/>
+                <RenderPaginationControls currentPage ={currentPage} itemsPerPage={itemsPerPage} 
+                nalozi={nalozi} setItemsPerPage={setItemsPerPage} setCurrentPage={setCurrentPage} 
+                aktivnostDugmeta={aktivnostDugmeta} totalPages={totalPagesForNonActiveButton}
+                />
+            </div>
+        )
+        
     
-            if (query && query2) {
-                const searchCountries = Array.isArray(nalozi) ? nalozi.filter((data) => {
-                    return data.ime.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
-                    data.datum.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
-                    data.brojTelefona.toString().toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
-                    data.ime.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase())
-                }) : [];
-                
-                return (
-                    <div>
-                        {
-                        Array.isArray(nalozi) && searchCountries.map((nalog) => {
-                        return (
-                            <NalogKartica key={nalog._id} nalozi={nalog} />      
-                        )
-                        })}
-                    </div>
-                )
-            }
-  }
-  else {
+    }
+
+    else {
+        return (
+            <div className='w-full flex flex-col items-center gap-6'>
+
+                <PrikazUradjenihNaloga query={query} query2={query2} filterNalozi= {filterNalozi} currentPage={currentPage} itemsPerPage={itemsPerPage}/>
+                <RenderPaginationControls currentPage ={currentPage} itemsPerPage={itemsPerPage} 
+                nalozi={nalozi} setItemsPerPage={setItemsPerPage} setCurrentPage={setCurrentPage} 
+                aktivnostDugmeta={aktivnostDugmeta} totalPages={totalPagesForActiveButton}
+                />
+            </div>
+
+        )
+    }
+}
+
+export default NalogContainer
+
+function PrikazNeUradjenihNaloga({query,query2,nalozi,currentPage,itemsPerPage}) {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex =startIndex + itemsPerPage;
+    const currentItems =nalozi.slice(startIndex, endIndex);
+
     if (query && !query2 ) {     
-                
-            const searchCountries1 = Array.isArray(filterNalozi) ? filterNalozi.filter((data) => {
+            
+            const searchCountries1 = Array.isArray(currentItems) ? currentItems.filter((data) => {
             return data.datum.toLowerCase().includes(query.toLowerCase() )   
         }) : [];
             
         return (
-            <div className='z-10'>
+            <div className='w-full'>
                 {
-                Array.isArray(filterNalozi) && searchCountries1.map((nalog) => {
+                Array.isArray(currentItems) && searchCountries1.map((nalog) => {
+                return (
+                    <NalogKartica key={nalog._id} nalozi={nalog} />      
+                )
+                })}
+            </div>
+        )
+    } 
+    
+    if (query && query2) {
+        const searchCountries = Array.isArray(currentItems) ? currentItems.filter((data) => {
+            return data.ime.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
+            data.datum.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
+            data.telefon.toString().toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
+            data.ime.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase())
+        }) : [];
+        
+        return (
+            <div>
+                {
+                Array.isArray(currentItems) && searchCountries.map((nalog) => {
+                return (
+                    <NalogKartica key={nalog._id} nalozi={nalog} />      
+                )
+                })}
+            </div>
+        )
+    }
+}
+
+function PrikazUradjenihNaloga({query,query2,filterNalozi,currentPage,itemsPerPage}) {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex =startIndex + itemsPerPage;
+    const filterNaloziCurrent = filterNalozi.slice(startIndex, endIndex);
+
+    if (query && !query2 ) {     
+            
+            const searchCountries1 = Array.isArray(filterNaloziCurrent) ? filterNaloziCurrent.filter((data) => {
+            return data.datum.toLowerCase().includes(query.toLowerCase() )   
+        }) : [];
+            
+        return (
+            <div className='w-full'>
+                {
+                Array.isArray(filterNaloziCurrent) && searchCountries1.map((nalog) => {
                 return (
                     <NalogKartica key={nalog._id} nalozi={nalog} />      
                 )
@@ -67,7 +117,7 @@ function NalogContainer({nalozi,query,query2, aktivnostDugmeta}) {
         const searchCountries = Array.isArray(filterNalozi) ? filterNalozi.filter((data) => {
             return data.ime.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
             data.datum.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
-            data.brojTelefona.toString().toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
+            data.telefon.toString().toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
             data.ime.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase())
         }) : [];
         
@@ -82,37 +132,81 @@ function NalogContainer({nalozi,query,query2, aktivnostDugmeta}) {
             </div>
         )
     }
-  }
 }
 
-export default NalogContainer
+function RenderPaginationControls({currentPage,itemsPerPage,nalozi,setItemsPerPage,setCurrentPage,
+    aktivnostDugmeta,totalPages}) {
+
+    useEffect(()=>{
+        setCurrentPage(1)
+    },[aktivnostDugmeta])
+    
+
+        function goToNextPage() {
+           if(currentPage < totalPages) {
+               setCurrentPage(prevPage => prevPage + 1);
+           }
+        else setCurrentPage((prevPage) => prevPage)
+            
+        }
+
+        function goToPrevPage() {
+            if (currentPage > 1) {
+                setCurrentPage(prevPage => prevPage - 1);
+            }
+           else setCurrentPage((prevPage) => prevPage) 
+        }
+
+        function goToSpecificPage(pageNumber) {
+            setCurrentPage(pageNumber);
+        }
+
+        return (
+
+            <Pagination>
+                <PaginationContent className='flex flex-row gap-15'>
+                    {totalPages > 1 && 
+                        <PaginationItem>
+                            <PaginationPrevious onClick={goToPrevPage}
+                                aria-disabled={currentPage === 1}
+                                text='Nazad'
+                            >
+                                
+                            </PaginationPrevious>
+                        </PaginationItem>
+                    }
+                    <PaginationItem className='flex flex-row gap-3'>
+                        <PaginationLink className='flex flex-row gap-1'>
+                        {
+                            Array.from({ length: totalPages +0.5},
+                                (_, i) => (
+                                    <Button key={i} className={`cursor-pointer bg-white border text-black border-black hover:bg-black hover:text-white ${currentPage === (i+1) && ' bg-black text-white'}`}
+                                        onClick={
+                                            () => goToSpecificPage(i + 1)
+                                        }>
+                                        {i + 1}
+                                    </Button>
+                            ))
+                        }
+                        </PaginationLink>
+                    </PaginationItem>
+                    {totalPages > 1 &&
+                    <PaginationItem>
+                        <PaginationNext
+                            onClick={goToNextPage}
+                            disabled={currentPage === totalPages}
+                            text='Sledeća'
+                        >
+                            
+                        </PaginationNext>
+                    </PaginationItem>
+                    }
+                </PaginationContent>
+            </Pagination>
+        );
+    }
 
 
-{/*
-  import React from 'react'
-import NalogKartica from './NalogKartica'
-
-function NalogContainer({nalozi,query,currentPage}) {
-  const searchCountries = Array.isArray(nalozi) ? nalozi.filter((data) => {
-        //return data.name.toLowerCase().includes(query.toLowerCase()) || data.region.toLowerCase().includes(query.toLowerCase());
-        return data.name
-    }) : [];
-  
-  const pages = nalozi.length;
-  const perPage = Math.ceil(pages / 32)
-  const start = (Number(currentPage) - 1) * perPage
-  const end = start + perPage
-  const entries = searchCountries.slice(start, end)
 
 
 
-  return (
-    <div>
-      {nalozi.map (nalog => <NalogKartica key={nalog.id} nalozi={nalog}
-      />)}
-    </div>
-  )
-}
-
-export default NalogContainer
- */}

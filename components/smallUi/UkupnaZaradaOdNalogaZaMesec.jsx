@@ -1,8 +1,9 @@
 'use client'
 import React, { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
+import { cn } from "cn";
 
-export default function UkupnaZaradaOdNalogaZaMesec({tekst, valuta, className, nalozi}) {
+export default function UkupnaZaradaOdNalogaZaMesec({tekst, valuta, valutaClassName, nalozi, className}) {
  const searchParams = useSearchParams();
  const query = searchParams.get('query')
 
@@ -32,8 +33,8 @@ export default function UkupnaZaradaOdNalogaZaMesec({tekst, valuta, className, n
   return (
     <>
       <Suspense fallback='Loading'>
-        <h1>
-            {tekst} {cenaVal}
+        <h1 className={cn("", className)}>
+            {tekst} <span className={cn("", valutaClassName)}>{cenaVal}</span>
         </h1>
       </Suspense>
     </>

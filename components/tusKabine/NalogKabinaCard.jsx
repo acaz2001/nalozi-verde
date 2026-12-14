@@ -103,7 +103,7 @@ function NalogKabinaCard({nalozi}) {
                     / {nalozi.telefon}
                   </ItemTitle>
                   <ItemTitle className='text-2xl text-gray-500 md:block hidden'>
-                    / Ukupna cena tuš kabine: {nalozi.cena} €
+                    / Ukupna cena tuš kabine: {Math.round(nalozi.cena)} €
                   </ItemTitle>
                   {/* <ItemTitle className='text-[18px]'>{nalozi.stanjeNaloga}</ItemTitle> */}
                 </div>
@@ -121,7 +121,7 @@ function NalogKabinaCard({nalozi}) {
                     Kabina {nalozi.modelKabine}:
                   </h1>
                   <h1>
-                    {nalozi.cena} €
+                    {Math.round(nalozi.cena)} €
                   </h1>
                 </section>
 

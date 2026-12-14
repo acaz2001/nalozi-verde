@@ -37,3 +37,37 @@ export async function kabineNaloziPromenaPlacanjaNijePlaceno(id) {
     }
   
 }
+
+export async function sviKabineNaloziPoMesecu(mesecArg) {
+
+  try {
+    await dbConnect();
+    let regex = new RegExp(mesecArg,"i");
+    const nalozi = await KabineNalozi.find({datum: regex}).sort({ datum: -1});
+
+    return NextResponse.json(nalozi,{ message: "sviKabineNaloziPoMesecu uspesno"}, {status: 200})
+  }
+  catch(error) {
+    console.log(`Error pri trezenju naloga po mesecu ${mesecArg}`);
+    return NextResponse.json({ error: `Error pri trezenju naloga po mesecu ${mesecArg}` }, { status: 500 });
+    
+  }
+  
+}
+
+export async function kabineNaloziPoMesecimaUradjeniNalozi(mesecArg) {
+
+  try {
+    await dbConnect();
+    let regex = new RegExp(mesecArg,"i");
+    const nalozi = await KabineNalozi.find({stanjeNaloga: 'uradjen', datum: regex}).sort({ datum: -1});
+
+    return NextResponse.json(nalozi,{ message: "kabineNaloziPoMesecimaUradjeniNalozi uspesno"}, {status: 200})
+  }
+  catch(error) {
+    console.log(`Error pri trezenju naloga po mesecu ${mesecArg}`);
+    return NextResponse.json({ error: `Error pri trezenju naloga po mesecu ${mesecArg}` }, { status: 500 });
+    
+  }
+  
+}

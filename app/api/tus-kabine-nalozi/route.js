@@ -30,7 +30,7 @@ import { revalidatePath } from "next/cache";
 
 export async function GET() {
   await dbConnect()
-  const nalozi = await KabineNalozi.find()
+  const nalozi = await KabineNalozi.find().sort({ datum: -1})
   return NextResponse.json(nalozi)
 }
 
