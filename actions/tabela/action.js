@@ -47,3 +47,8 @@ export async function deleteKolonaTabele(id) {
     }
 }
 
+export async function updateCeleKolekcije() {
+
+}
+
+

@@ -14,7 +14,7 @@ const datum = date.format("MMMM DD YYYY")
 
 
 export const schemaRupe = z.object({
-    ime: z.string(),
+    label: z.string(),
     value: z.string(),
     cena: z.coerce.number()
 })
@@ -44,11 +44,26 @@ export const schemaNapraviTabelu = z.object({
 export const useFormCreateCourse = () =>
   useForm({
     resolver: zodResolver(schemaNapraviTabelu),
-    // defaultValues: {
-    //   label: "",
-    //   obrade: ""
+    defaultValues: {
+      label: "",
+      value: "",
+      obrade: {
+        ime: "",
+        value: "",
+        cena: 0
+      },
+      rupe: {
+        label: "",
+        value: "",
+        cena: 0
+      },
+      uslugeProizvoda: {
+        ime: "",
+        value: "",
+        cena: 0
+      }
 
-    // }
+    }
   })
 
 /**

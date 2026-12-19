@@ -31,7 +31,7 @@ export default function RootLayout({
       lang="en"
       className={cn("h-full", "antialiased", inter.variable)}
     >
-      <body className={`min-h-full flex flex-col relative ${noto_sans.className}`}>
+      <body className={`min-h-full bg-zinc-50 flex flex-col relative ${noto_sans.className}`}>
         <Header />
         <TooltipProvider aschild> 
           {children}

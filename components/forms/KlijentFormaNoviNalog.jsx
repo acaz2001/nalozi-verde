@@ -94,7 +94,7 @@ const form = useForm({
         </CardHeader>
         <CardContent>
             <form
-            id="form-rhf-input"
+            id="form-rhf-klijent"
             className='space-y-3'
             onSubmit={form.handleSubmit(onSubmit)}
             >
@@ -182,7 +182,7 @@ const form = useForm({
                             <SelectContent position="item-aligned">
                               <SelectSeparator />
                               {items.map((model) => (
-                                <SelectItem key={model.value} value={model.value} >
+                                <SelectItem key={model.label} value={model.value} >
                                   {model.label}
                                 </SelectItem>
                               ))}

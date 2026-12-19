@@ -1,8 +1,8 @@
 'use client'
-import React, { useEffect } from 'react'
+import React, { useEffect, useTransition } from 'react'
 import { useFieldArray, Controller } from 'react-hook-form'
 import {useFormProviderTabelaNapraviKolonu} from './tabelaFormSetup'
-import { obrada, proizvodi, usluge, rupe } from '@/lib/constants'
+import { obrada, proizvodi, usluge, rupe, uslugaProizvoda } from '@/lib/constants'
 
 import {
   Card,
@@ -30,11 +30,14 @@ import {
 } from "@/components/ui/field"
 import { Button } from "@/components/ui/button"
 import { toast } from 'sonner'
+import { DevTool } from '@hookform/devtools'
+
 
 export default function NovaTabela() {
     const {
     register,
     setValue,
+    getValues,
     formState: { errors },
     watch,
     control,
@@ -53,8 +56,12 @@ export default function NovaTabela() {
       } );
   
       const result = await res.json();
-      reset();
-      toast("Uspešno napraljen proizvod.",{ position: "bottom-right" } );
+      
+      if (res.ok) {
+        toast("Uspešno napraljen proizvod.",{ position: "bottom-right" } );
+        reset();
+      }
+      
 
       if (!res.ok) {
         // response status is not 2xx
@@ -72,12 +79,17 @@ export default function NovaTabela() {
 console.log("PRO TABELA", watch("label"));
 
     const proizvodiLableAndValue = proizvodi.map(({label}) => label) // [{label: 'Flot 2mm', value: 'flot2mm'}, {label: 'Flot 4mm', value: 'flot4mm'}]
-    const watchLabel = watch("label"); // flot3mm
+    const watchLabel = watch("label");
+    const watchValue = watch("value") // flot3mm
     
     useEffect(()=>{
-        setValue("value", watchLabel)
+        setValue("value", proizvodi.find((el) => el.label === watchLabel)?.value ?? watchLabel.toLowerCase().replace(/\s/g, '') )
     },[watchLabel])
 
+
+    console.log("TEST TABELA:", proizvodi.find((el) => el.label === watchLabel)?.value ?? watchLabel.toLowerCase().replace(/\s/g, '') );
+    console.log("watchLabel", );
+    
     
 
   return (
@@ -102,80 +114,74 @@ console.log("PRO TABELA", watch("label"));
                     }}
                     control={control}
                     render={({ field, fieldState }) => (
+                        
                         <Field data-invalid={fieldState.invalid} className='w-full'>
+                        {console.log("FIELDS JE",field)}
                             <div className='flex flex-col items-start gap-1.5 w-full'>
-                                <FieldLabel htmlFor="form-rhf-input-label">
-                                    Naziv proizvoda
-                                </FieldLabel>
-                                <FieldDescription>
-                                    Unesi naziv polje je obavezno
-                                </FieldDescription>
+                                <Field data-invalid={fieldState.invalid}>
+                                <div className='flex flex-col items-start gap-1.5'>
+                                    <FieldLabel htmlFor="form-rhf-input-label">
+                                        Naziv proizvoda
+                                    </FieldLabel>
+                                    <FieldDescription>
+                                        Unesi naziv polje je obavezno
+                                    </FieldDescription>
+                                    <Input
+                                    {...field}
+                                    id="form-rhf-input-label"
+                                    aria-invalid={fieldState.invalid}
+                                    placeholder="Unesi ime za proizvod npr. Flot 4mm..."
+                                    type='text'
+                                    />
+                                </div>
+                            </Field>
                                 
-                                <Select
-                                    name={field.name}
-                                    value={field.value}
-                                    onValueChange = {field.onChange}
-                                    //onValueChange={(value) => {setSelectedValue1(String(value))}}
-                                    
-                                    >
-                                    <SelectTrigger
-                                        id="form-rhf-select-label"
-                                        aria-invalid={fieldState.invalid}
-                                        className="min-w-[120px]"
-                                    >
-                                        <SelectValue placeholder="Izaberi" />
-                                    </SelectTrigger>
-                                    <SelectContent position="item-aligned">
-                                        <SelectSeparator />
-                                        {proizvodi.map((model) => (
-                                        <SelectItem key={model.value} value={model.value} >
-                                            {model.label}
-                                        </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
+                                
                             </div>
                         </Field>
                     )} 
                     />
-                    <Controller
-                    name="value"
-                    rules={{
-                    required: true,
-                    }}
-                    control={control}
-                    render={({ field, fieldState }) => (
-                        <Field data-invalid={fieldState.invalid}>
-                            <div className='flex flex-col items-start gap-1.5'>
-                                <FieldLabel htmlFor="form-rhf-input-value">
-                                    Oznaka proizvoda
-                                </FieldLabel>
-                                <FieldDescription>
-                                    Unesi oznaku polje je obavezno
-                                </FieldDescription>
-                                <Input
-                                {...field}
-                                id="form-rhf-input-value"
-                                aria-invalid={fieldState.invalid}
-                                placeholder="Unesi oznaku za proizvod"
-                                type='text'
-                                />
-                            </div>
-                        </Field>
-                    )} 
-                    />
+                    <div className='hidden'>
+                        <Controller
+                        name="value"
+                        rules={{
+                        required: true,
+                        }}
+                        control={control}
+                        render={({ field, fieldState }) => (
+                            <Field data-invalid={fieldState.invalid}>
+                                <div className='flex flex-col items-start gap-1.5'>
+                                    <FieldLabel htmlFor="form-rhf-input-value">
+                                        Oznaka proizvoda
+                                    </FieldLabel>
+                                    <FieldDescription>
+                                        Unesi oznaku polje je obavezno
+                                    </FieldDescription>
+                                    <Input
+                                    {...field}
+                                    id="form-rhf-input-value"
+                                    aria-invalid={fieldState.invalid}
+                                    placeholder="Unesi oznaku za proizvod"
+                                    type='text'
+                                    readOnly
+                                    />
+                                </div>
+                            </Field>
+                        )} 
+                        />
+                    </div>
                 </FieldGroup>
 
                 <FieldGroup className='w-full mt-10'>
-                    <Obrade />
+                    <Obrade proizvodValue={watchValue || ''}/>
                 </FieldGroup>
 
                 <FieldGroup className='w-full'>
-                    <UslugaProizvoda />
+                    <UslugaProizvoda proizvodValue={watchValue || ''}/>
                 </FieldGroup>
 
                 <FieldGroup className='w-full'>
-                    <Rupe />
+                    <Rupe proizvodValue={watchValue || ''}/>
                 </FieldGroup>
 
                 <div className='text-red-600 text-sm mt-1'>
@@ -190,13 +196,14 @@ console.log("PRO TABELA", watch("label"));
                     Napravi proizvod
                 </Button>
             </form>
+            <DevTool control={control}/>
         </CardContent>
     </Card>
   )
 }
 
 
-export function Obrade () {
+export function Obrade ({proizvodValue}) {
     const {
         register,
         control,
@@ -211,9 +218,32 @@ export function Obrade () {
     control,
     })
 
+    const watchObrade = watch("obrade");
+    const watchValue = fields.map((_,index) => watchObrade[index].value)
+    // const watchObradeImena = Array.isArray(watchObrade) ? watchObrade?.map(({ime}) => ime) : []; // ['obradaKp', 'kaljeno']
+
+    // Pracenje svakog obrade.index.ime
+    const watchObrada = fields.map((_,index) => watchObrade[index].ime)
+
+    //Find label koji se poklapa sa watchObrada label
+    
+
+    const findValueInObrada = function(index) {
+        const val = obrada.find((el) => el.label === watchObrada[index])?.value || ''
+        const res = `${proizvodValue}-${val}`
+        return res
+    }
+
     useEffect(()=>{
-        
-    },[])
+        watchValue.forEach((el,index) => {
+            const string = `obrade.${index}.value`;
+            const value = findValueInObrada(index);
+            setValue(string, value);
+        })
+    },[watchValue, setValue])
+
+      
+  
 
     return (
         <div className='w-full'>
@@ -257,12 +287,14 @@ export function Obrade () {
                                                 aria-invalid={fieldState.invalid}
                                                 className="min-w-[120px]"
                                             >
-                                                <SelectValue placeholder="Izaberi" />
+                                                <SelectValue placeholder="Izaberi" >
+                                                    {(value) => obrada.find((el) => el.value === value)?.label ?? value}
+                                                </SelectValue>
                                             </SelectTrigger>
                                             <SelectContent position="item-aligned">
                                                 <SelectSeparator />
                                                 {obrada.map((model) => (
-                                                <SelectItem key={model.value} value={model.value} >
+                                                <SelectItem key={model.value} value={model.label} >
                                                     {model.label}
                                                 </SelectItem>
                                                 ))}
@@ -278,7 +310,7 @@ export function Obrade () {
                                 )}/>
                             </div>
                                 
-                            <div className='flex md:flex-row flex-col md:gap-5 gap-3 w-full'>
+                            <div className='flex md:flex-row flex-col md:gap-5 gap-3 w-full hidden'>
                                 <Controller
                                     control={control}
                                     name={`obrade.${obradeIndex}.value`}
@@ -353,7 +385,7 @@ export function Obrade () {
 } 
 
 
-export function UslugaProizvoda () {
+export function UslugaProizvoda ({proizvodValue}) {
     const {
         register,
         control,
@@ -364,10 +396,30 @@ export function UslugaProizvoda () {
     } = useFormProviderTabelaNapraviKolonu()
 
     const { append, remove, fields } = useFieldArray({
-    name: 'uslugaProizvoda',
+    name: 'uslugeProizvoda',
     control,
     })
 
+    const  watchUslugaProizvoda = watch('uslugeProizvoda');
+    const watchValue = fields.map((_,index) => watchUslugaProizvoda[index].value)
+
+    const fieldImeProizvoda = fields.map((_,index) => watchUslugaProizvoda[index].ime) // array fieldImeProizvoda[0]
+
+    const findValue = function(index) {
+        const val = uslugaProizvoda.find((el) => el.label === fieldImeProizvoda[index])?.value || '';
+        const res = `${proizvodValue}-${val}`
+        return res
+    }
+
+    useEffect(()=>{
+        watchValue.forEach((el,index) => {
+            const string = `uslugeProizvoda.${index}.value`;
+            const value = findValue(index);
+            setValue(string, value);
+        })
+    },[watchValue, setValue])
+
+    console.log("uslugeProizvoda", watchValue);
     
 
     return (
@@ -417,7 +469,7 @@ export function UslugaProizvoda () {
                                             <SelectContent position="item-aligned">
                                                 <SelectSeparator />
                                                 {usluge.map((model) => (
-                                                <SelectItem key={model.value} value={model.value} >
+                                                <SelectItem key={model.value} value={model.ime} >
                                                     {model.ime}
                                                 </SelectItem>
                                                 ))}
@@ -433,7 +485,7 @@ export function UslugaProizvoda () {
                                 )}/>
                             </div>
                                 
-                            <div className='flex md:flex-row flex-col md:gap-5 gap-3 w-full'>
+                            <div className=' md:flex-row flex-col md:gap-5 gap-3 w-full hidden'>
                                 <Controller
                                     control={control}
                                     name={`uslugeProizvoda.${uslugeProizvodaIndex}.value`}
@@ -449,6 +501,7 @@ export function UslugaProizvoda () {
                                             placeholder="Unesi oznaku usluge"
                                             type="text"
                                             onChange={field.onChange}
+                                            readOnly
                                             />
                                             <FieldDescription>
                                                 Unesi oznaku usluge obavezno polje
@@ -495,7 +548,7 @@ export function UslugaProizvoda () {
             type='button'
             onClick={() => {
             // Append: notes
-            append({ ime: '', value: '', cena: 0 })
+            append({ label: '', value: '', cena: 0 })
             
             }}
             className=' text-white text-center w-full py-5 cursor-pointer rounded-3xl mt-5'
@@ -506,7 +559,7 @@ export function UslugaProizvoda () {
     )
 }
 
-export function Rupe () {
+export function Rupe ({proizvodValue}) {
     const {
         register,
         control,
@@ -523,6 +576,26 @@ export function Rupe () {
 
     const rupeProizvodi= rupe;
 
+    const watchRupe = watch("rupe");
+    const watchValue = fields.map((_,index) => watchRupe[index].value)
+
+    const watchRupa = fields.map((_,index) => watchRupe[index].label)
+
+    const findValue = function(index) {
+        const val = rupe.find((el) => el.label === watchRupa[index])?.value || '';
+        const res = `${proizvodValue}-${val}`
+        return res
+    }
+
+    useEffect(()=>{
+        watchValue.forEach((el,index) => {
+            const string = `rupe.${index}.value`;
+            const value = findValue(index);
+            setValue(string, value);
+        })
+    },[watchValue, setValue])
+
+
     console.log('rupeProizvodi', rupeProizvodi);
     
 
@@ -533,7 +606,7 @@ export function Rupe () {
                 return (
                    <div key={rupeIndex} className='w-full'>
                     <div className='flex justify-between'>
-                        <div className='text-lg mb-2 font-semibold'>Usluga {rupeIndex+1}</div>{' '}
+                        <div className='text-lg mb-2 font-semibold'>Rupa {rupeIndex+1}</div>{' '}
                         <Button
                             type='button'
                             onClick={() => {
@@ -574,8 +647,8 @@ export function Rupe () {
                                             <SelectContent position="item-aligned">
                                                 <SelectSeparator />
                                                 {rupeProizvodi.map((model) => (
-                                                <SelectItem key={model.value} value={model.value} >
-                                                    {model.ime}
+                                                <SelectItem key={model.value} value={model.label} >
+                                                    {model.label}
                                                 </SelectItem>
                                                 ))}
                                             </SelectContent>
@@ -590,7 +663,7 @@ export function Rupe () {
                                 )}/>
                             </div>
                                 
-                            <div className='flex md:flex-row flex-col md:gap-5 gap-3 w-full'>
+                            <div className='hidden md:flex-row flex-col md:gap-5 gap-3 w-full'>
                                 <Controller
                                     control={control}
                                     name={`rupe.${rupeIndex}.value`}
@@ -606,6 +679,7 @@ export function Rupe () {
                                             placeholder="Unesi oznaku rupe"
                                             type="text"
                                             onChange={field.onChange}
+                                            readOnly
                                             />
                                             <FieldDescription>
                                                 Unesi oznaku rupe obavezno polje
@@ -631,7 +705,7 @@ export function Rupe () {
                                             id="form-rhf-input-rupe-cena"
                                             aria-invalid={fieldState.invalid}
                                             placeholder="Unesi cenu rupe"
-                                            type="text"
+                                            type="number"
                                             onChange={field.onChange}
                                             />
                                             <FieldDescription>

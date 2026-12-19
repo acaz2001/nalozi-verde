@@ -50,7 +50,7 @@ console.log("DATE JE search:",datum);
 
 
 // 
-export const NoviNalog2 = ({klijenti} ) => {
+export const NoviNalog2 = ({klijenti, podaciTabele} ) => {
   const [izabraniProizvod, setIzabraniProizvod] = useState({})
   const [izabranoImeProizvoda, setIzabranoImeProizvoda] = useState('')
   const [izabranaRupa, setIzabranaRupa] = useState('')
@@ -132,7 +132,9 @@ export const NoviNalog2 = ({klijenti} ) => {
       (m) => m
     )
 
-    const sveObrade = proizvodi.flatMap((p) => p.obrade ?? []);
+    // const sveObrade = proizvodi.flatMap((p) => p.obrade ?? []);
+    const sveObrade = podaciTabele.flatMap((p) => p.obrade ?? []);
+    
 
     // Pronađi cenu za svaku vrednost
     const ceneProizvoda = noviArray.map((value) => {
@@ -429,7 +431,7 @@ export const NoviNalog2 = ({klijenti} ) => {
             </div>
             </FieldGroup>
             <FieldGroup>
-                <Proizvod izabraniProizvodi={izabraniProizvodiArray} setIzabraniProizvodi={setIzabraniProizvodi}/>
+                <Proizvod podaciTabele={podaciTabele} izabraniProizvodi={izabraniProizvodiArray} setIzabraniProizvodi={setIzabraniProizvodi}/>
             </FieldGroup>
 
             <FieldGroup>
@@ -490,7 +492,7 @@ export const NoviNalog2 = ({klijenti} ) => {
 
 // ---------------------------PROIZVOD ------------------------------------
 //
-const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi}) => {
+const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele}) => {
   const {
     register,
     control,
@@ -505,9 +507,16 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi}) => {
     control,
   })
 
+
+  console.log("IZABRANI PROIZVODI", izabraniProizvodi);
+  
    
 
-   const sveObrade = proizvodi.flatMap((p) => p.obrade ?? []);
+  //  const sveObrade = proizvodi.flatMap((p) => p.obrade ?? []);
+  const sveObrade = podaciTabele.flatMap((p) => p.obrade ?? []);
+
+   
+   
     
     const rupeProizvoda = rupe.flatMap((p) => p ?? []);
 
@@ -557,8 +566,6 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi}) => {
     {/*  */}
     let sum = testCenaRupa?.reduce((accumulator, currentValue) => accumulator+currentValue,0);
     
-
-    console.log("TEST", (izabraniProizvodi[0]?.duzinaProizvoda /100) * (izabraniProizvodi[0]?.sirinaProizvoda /100) * 2600);
     
     const proizvodWatch = watch("proizvod");
    
@@ -567,7 +574,10 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi}) => {
 
       return `${proizvod}-${proizvodWatch[index].uslugaProizvoda}`
     }
-    const sveUslugeProizvoda = proizvodi.flatMap((p) => p.uslugeProizvoda ?? []);
+    // const sveUslugeProizvoda = proizvodi.flatMap((p) => p.uslugeProizvoda ?? []);
+    const sveUslugeProizvoda = podaciTabele.flatMap((p) => p.uslugeProizvoda ?? []);
+   
+    
     const watchBrojProuizvoda = fields.map((_,index) => proizvodWatch[index].brojKomadaProizvoda)
     const watchDodatnoZaNaplatu = fields.map((_, index) => izabraniProizvodi[index]?.dodatnoZaNaplatuProizvod)
 

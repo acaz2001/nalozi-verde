@@ -39,7 +39,7 @@ function Header() {
 
   return (
     // top-295
-    <div className={`min-w-[360px] my-5 px-5 sticky top-4  z-100`}> 
+    <div className={`min-w-[360px] my-5 px-5 sticky top-4  z-100 bg-transparent`}> 
         <div className='max-w-[1650px] mx-auto p-3 flex items-center justify-center rounded-[100px] bg-transparent'>
             {/* <section>
                 <div className='md:ml-5 ml-0'>

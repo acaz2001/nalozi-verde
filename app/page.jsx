@@ -1,8 +1,11 @@
 import { Naslov} from "../components/typography/Kontent"
 // import { PDFViewer } from "@react-pdf/renderer";
 // import MyDocument from "../components/pdf/MyDocument"
-import {getNaloziPoMesecima, sviNaloziPoMesecu} from "../actions/action"
+import {getNaloziPoMesecima, sviNaloziPoMesecu, getNaloziLength,getCenaSvihNalogaPoMesecu} from "../actions/action"
 import { unstable_cache } from "next/cache";
+import {LayoutDashboard, ClipboardList, CalendarDays, ChartNoAxesColumn} from 'lucide-react'
+import HomeDashboard from "../components/dashboard/HomeDashboard"
+
 
 const test = {
   ime: 'Aca Zivkovic',
@@ -55,49 +58,103 @@ const test = {
 
 }
 
-async function fetchNaloziPoMesecima() {
-  const res = await getNaloziPoMesecima();
+// async function fetchNaloziPoMesecima() {
+//   const res = await getNaloziPoMesecima();
+//   return res.json();
+// }
+
+
+// async function fetchSviNaloziPoMesecu() {
+//   const res = await sviNaloziPoMesecu('decembar');
+//   return res.json();
+// }
+
+
+async function fetchNaloziLength (datum) {
+  const res = await getNaloziLength(datum);
   return res.json();
 }
 
-
-async function fetchSviNaloziPoMesecu() {
-  const res = await sviNaloziPoMesecu('decembar');
+async function fetchGetCenaSvihNalogaPoMesecu (datum) {
+  const res = await getCenaSvihNalogaPoMesecu(datum);
   return res.json();
 }
 
 
 
 export default async function Home() {
-  const naloziPoMesecima = await fetchNaloziPoMesecima()
-  const sviNaloziPoMesecu = unstable_cache(await fetchSviNaloziPoMesecu()) 
+  // const naloziPoMesecima = await fetchNaloziPoMesecima()
+  // const sviNaloziPoMesecu = unstable_cache(await fetchSviNaloziPoMesecu()) 
+
+function round(value, precision) {
+    var multiplier = Math.pow(10, precision || 0);
+    return Math.round(value * multiplier) / multiplier;
+}
+
+
+  const januar = await fetchNaloziLength('januar');
+  const februar = await fetchNaloziLength('februar');
+  const mart = await fetchNaloziLength('mart');
+  const april = await fetchNaloziLength('april');
+  const maj = await fetchNaloziLength('maj');
+  const jun = await fetchNaloziLength('jun');
+  const jul = await fetchNaloziLength('jul');
+  const avgust = await fetchNaloziLength('avgust');
+  const septembar = await fetchNaloziLength('septembar');
+  const oktobar = await fetchNaloziLength('oktobar');
+  const novembar = await fetchNaloziLength('novembar');
+  const decembar = await fetchNaloziLength('decembar');
+
+
+
+
+  //cene za mesec
+  const cenaJanuar = await fetchGetCenaSvihNalogaPoMesecu('januar');
+  const cenaFebruar = await fetchGetCenaSvihNalogaPoMesecu('februar');
+  const cenaMart = await fetchGetCenaSvihNalogaPoMesecu('mart');
+  const cenaApril = await fetchGetCenaSvihNalogaPoMesecu('april');
+  const cenaMaj = await fetchGetCenaSvihNalogaPoMesecu('maj');
+  const cenaJun = await fetchGetCenaSvihNalogaPoMesecu('jun');
+  const cenaJul = await fetchGetCenaSvihNalogaPoMesecu('jul');
+  const cenaAvgust = await fetchGetCenaSvihNalogaPoMesecu('avgust');
+  const cenaSeptembar = await fetchGetCenaSvihNalogaPoMesecu('septembar');
+  const cenaOktobar = await fetchGetCenaSvihNalogaPoMesecu('oktobar');
+  const cenaNovembar = await fetchGetCenaSvihNalogaPoMesecu('novembar');
+  const cenaDecembar = await fetchGetCenaSvihNalogaPoMesecu('decembar');
+
+
+  let data = [
+    {date: "Januar", brojNaloga: januar, cenaNaloga: round(cenaJanuar,1)},
+    {date: "Februar", brojNaloga: februar, cenaNaloga: round(cenaFebruar,1)},
+    {date: "Mart", brojNaloga: mart, cenaNaloga: round(cenaMart,1)},
+    {date: "April", brojNaloga: april, cenaNaloga: round(cenaApril,1)},
+    {date: "Maj", brojNaloga: maj, cenaNaloga: round(cenaMaj,1)},
+    {date: "Jun", brojNaloga: jun, cenaNaloga: round(cenaJun,1)},
+    {date: "Jul", brojNaloga: jul, cenaNaloga: round(cenaJul,1)},
+    {date: "Avgust", brojNaloga: avgust, cenaNaloga: round(cenaAvgust,1)},
+    {date: "Septembar", brojNaloga: septembar, cenaNaloga: round(cenaSeptembar,1)},
+    {date: "Oktobar", brojNaloga: oktobar, cenaNaloga: round(cenaOktobar,1)},
+    {date: "Novembar", brojNaloga: novembar, cenaNaloga: round(cenaNovembar, 1)},
+    {date: "Decembar", brojNaloga: decembar, cenaNaloga: round(cenaDecembar, 1)},
+  ]
+
   
 
-  const cenaNalogaZaMesec = naloziPoMesecima.map(({ukupnaCena}) => ukupnaCena)
-  let sum = cenaNalogaZaMesec.reduce((accumulator, currentValue) => {
-    return accumulator + currentValue
-  },0);
-
-  const cenaRsd = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'RSD',
-}).format(sum);
+  console.log("getNaloziLength", data[10].cenaNaloga );
+  
 
 
-  console.log('Mesecima', sviNaloziPoMesecu);
+
+  
 
 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-[1650px] flex-col items-center justify-between py-32 px-16 sm:items-start">
-        {/* <PDFViewer width={900} height={900}>
-          <MyDocument nalog={test}/>
-        </PDFViewer> */}
-        <section>
-          <Naslov className={''}>Nalozi Ovaj Mesec: {naloziPoMesecima.length}</Naslov>
-          <h1>Cena: {cenaRsd} rsd</h1>
-        </section>
+    <div className="flex flex-col items-center justify-center  font-sans ">
+      <main className="w-full max-w-[1850px] mx-auto px-10">
+        <HomeDashboard data={data}/>
       </main>
+      
+      
     </div>
   );
 }

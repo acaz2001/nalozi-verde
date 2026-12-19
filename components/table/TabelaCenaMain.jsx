@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import {
   Table,
   TableBody,
@@ -19,11 +19,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu"
-import { Ellipsis } from 'lucide-react'
+import { Ellipsis, Grip } from 'lucide-react'
 import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { updateProizvodaTabela, deleteKolonaTabele } from '@/actions/tabela/action'
 import { toast } from 'sonner'
+import { useSegmentState } from 'next/dist/next-devtools/userspace/app/segment-explorer-node'
+import '../../app/globals.css'
 
 
 function TabelaCenaMain({podaci}) {
@@ -32,13 +34,20 @@ function TabelaCenaMain({podaci}) {
   const [data,setData] = useState(izabraniIdTabele[0]);
   const [promeniStanje, setPromeniStanje] = useState(false)
   const [watchIndex, setWatchIndex] = useState(null)
+  const [items, setItems] = useState(podaci);
+  const [draggingItem, setDraggingItem] = useState(null); // storing the dragged item as an index
+  const [newItemName, setNewItemName] = useState('')
+  const [newItemImage, setNewItemImage] = useState('')
+  const ref = useRef(podaci)
 
+  console.log("items", items)
+  console.log('ref',ref.current);
+  
 
   const handleUpdateProizvodaTabela = async(id,data) => {
     await updateProizvodaTabela(id,data);
   }
 
-  
   const handlePromene = function(index) {
     setPromeniStanje((prev) => !prev)
     setData(podaci[index]);
@@ -57,15 +66,60 @@ function TabelaCenaMain({podaci}) {
       await deleteKolonaTabele(id);
   }
 
+  const handleDragStart = (e, item) => {
+        setDraggingItem(item );
+        e.dataTransfer.setData('text/plain', '');
+    };
+
+    const handleDragEnd = () => {
+        setDraggingItem(null);
+    };
+
+    const handleDragOver = (e) => {
+        e.preventDefault();
+    };
+
+    const handleDrop = (e, targetItem) => {
+        if (!draggingItem) return;
+
+        const currentIndex = items.indexOf(draggingItem);
+        const targetIndex = items.indexOf(targetItem);
+
+        if (currentIndex !== -1 && targetIndex !== -1) {
+            items.splice(currentIndex, 1);
+            items.splice(targetIndex, 0, draggingItem);
+            setItems( items );
+        }
+    };
+
+    const handleNameChange = (e) => {
+        setNewItemImage( e.target.value );
+    };
+
+    const handleImageChange = (e) => {
+        setNewItemImage({ newItemImage: e.target.value });
+    };
+
+    const addNewItem = () => {
+        
+        // Generate a unique ID for the new item
+        const newItemId = 
+            Math.max(...items.map((item) => item.id)) + 1;
+        const newItem = {
+            id: newItemId,
+            name: newItemName,
+            image: newItemImage,
+        };
+
+        // Add the new item to the state
+        setItems([...items,newItem]),
+        setNewItemName(''),// Clear the input fields
+        setNewItemImage('')
+    };
   
-  
-  console.log('izabraniIdTabele', izabraniIdTabele);
-  
-  console.log('data', data);
-  
-  console.log("podaci", podaci[0].obrade[0].cena);
-  console.log("OBrada", podaci.map((invoice, index) => invoice));
-  
+    useEffect(() => {
+
+    })
 
   return (
     <Table className='flex flex-col rounded-sm'>
@@ -79,12 +133,20 @@ function TabelaCenaMain({podaci}) {
         </TableRow>
       </TableHeader>
       <TableBody className='rounded-b-lg border-b border-gray-600/40 bg-transparent overflow-hidden'>
-        {podaci.map((invoice, index) => (
-        
-            <TableRow  key={invoice._id} className='border-y border-gray-600/40 flex flex-row w-full justify-between'>
+        {items.map((invoice, index) => (
+            <TableRow draggable='true' 
+            onDragStart={(e) => handleDragStart(e,invoice)}  
+            onDragEnd={handleDragEnd}
+            onDragOver={handleDragOver}
+            onDrop={(e) => handleDrop(e, invoice)}
+            key={invoice._id} 
+            className={`item ${invoice === draggingItem ? 'dragging' : ''} border-y border-gray-600/40 flex flex-row w-full justify-between`}>
                 {/*ime polja */}
-                <TableCell className="font-medium text-wrap md:w-[75px] md:min-w-[60px] md:max-w-[75px] border-r border-gray-600/40 bg-gray-400/40">
+                <TableCell className="relative font-medium text-wrap md:w-[75px] md:min-w-[60px] md:max-w-[75px] border-r border-gray-600/40 bg-gray-400/40">
                   {invoice.label}
+                  <span className='absolute bottom-2 left-2 cursor-pointer'>
+                    <Grip size={15}/>
+                  </span>
                 </TableCell> 
 
                 <TableCell className='flex flex-col md:w-[458px] md:max-w-[460px] md:min-w-[232px] border-r border-gray-600/40'> {/*obrade */}
@@ -199,7 +261,7 @@ function TabelaCenaMain({podaci}) {
                           </span>
                         </TableCell>
                       :
-                        <TableCell className='p-0'>{`${rupa.label}: ${rupa.cena}`}</TableCell>
+                        <TableCell className='p-0'>{`${rupa.label || rupa.value}: ${rupa.cena}`}</TableCell>
                         
                       }
                     </TableCell>

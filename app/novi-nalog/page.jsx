@@ -2,6 +2,7 @@ import React from 'react'
 import {FormProviderCreateCourse} from '../../components/forms/forms' 
 import {NoviNalog2} from '../../components/forms/NoviNalogForma2'
 import { fetchKlijenti } from '../../actions/action'
+import { getProizvodiZaTabele } from '@/actions/tabela/action'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,9 +11,18 @@ async function getKlijenti() {
   return res.json();
 }
 
+async function fetchProizvodiZaTabele(params) {
+  const res = await getProizvodiZaTabele();
+  return res.json();
+}
+
 
 async function NoviNalogPage() {
   const klijenti = await getKlijenti(); // klijenti je array of objects
+  const podaciTabele = await fetchProizvodiZaTabele();
+
+  console.log("Novi nalog test:", podaciTabele);
+  
 
   return (
     <div className='w-full'>
@@ -20,7 +30,7 @@ async function NoviNalogPage() {
         <FormProviderCreateCourse>
           <div className='px-5'>
             
-            <NoviNalog2 klijenti={klijenti} />
+            <NoviNalog2 klijenti={klijenti} podaciTabele={podaciTabele}/>
           </div>
         
       </FormProviderCreateCourse>

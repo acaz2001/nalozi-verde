@@ -219,6 +219,35 @@ export async function sviNaloziPoMesecu(mesecArg) {
   
 }
 
+export async function getNaloziLength(datum) {
+  try{
+    await dbConnect();
+    let regex = new RegExp(datum,"i");
+    const res = await Nalozi.countDocuments({datum: regex} );
+    return NextResponse.json(res,{ message: "getNaloziLength uspesno"}, {status: 200})
+
+  }
+  catch(err) {
+    return NextResponse.json({ error: `Error getNaloziLength pri trezenju naloga po mesecu ${datum}` }, { status: 500 });
+    
+  }
+}
+
+export async function getCenaSvihNalogaPoMesecu(datum) {
+  try{
+    await dbConnect();
+    let regex = new RegExp(datum,"i");
+    const res = await Nalozi.find({datum: regex} ).select('ukupnaCena');
+    const cena = res.reduce((n,{ukupnaCena}) => n + ukupnaCena, 0)
+    return NextResponse.json(cena,{ message: "getNaloziLength uspesno"}, {status: 200})
+
+  }
+  catch(err) {
+    return NextResponse.json({ error: `Error getCenaSvihNalogaPoMesecu pri trezenju naloga po mesecu ${datum}` }, { status: 500 });
+    
+  }
+}
+
 //--------------KLIJENT------------------
 export async function fetchKlijenti() {
   //console.log("SERVER KLIJENTI2:" ,NextResponse.json(klijenti));

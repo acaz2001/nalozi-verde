@@ -1,8 +1,24 @@
 'use client'
 import React from 'react'
 import { useForm, useFieldArray, useWatch } from "react-hook-form"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 
-
+const items = [
+  { label: "Select a fruit", value: null },
+  { label: "Apple", value: "apple" },
+  { label: "Banana", value: "banana" },
+  { label: "Blueberry", value: "blueberry" },
+  { label: "Grapes", value: "grapes" },
+  { label: "Pineapple", value: "pineapple" },
+]
 
 function ProbaForma() {
   const {
@@ -26,41 +42,24 @@ function ProbaForma() {
 
 
   return (
-    <form onSubmit={handleSubmit((data) => console.log(data))}>
-      {fields.map((field, index) => (
-        <Edit
-          key={field.id}
-          control={control}
-          update={update}
-          index={index}
-          value={field}
-        />
-      ))}
-
-      <button
-        type="button"
-        onClick={() => {
-          append({ firstName: "" })
-        }}
-      >
-        append
-      </button>
-      <input type="submit" />
-    </form>
+    <Select items={items}>
+      <SelectTrigger className="w-full max-w-48">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          <SelectLabel>Fruits</SelectLabel>
+          {items.map((item) => (
+            <SelectItem key={item.value} value={item.value}>
+              {item.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
   )
 }
 
-const Display = ({ control, index }) => {
-  const data = useWatch({
-    control,
-    name: `array.${index}`,
-  })
-  return <p>{data?.firstName}</p>
-}
 
-const Edit = ({ update, index, value, control }) => {
-  const { register, handleSubmit } = useForm({
-    defaultValues: value,
-  })}
 
 export default ProbaForma
