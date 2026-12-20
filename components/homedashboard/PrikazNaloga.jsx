@@ -33,7 +33,7 @@ export function PrikazNalogaItem({variant,title,href,logo,className,number,text,
     return (
         <Card className={cn(variant === "green" && "bg-linear-to-r from-[#227A23] to-[#22797A] ",
         variant === 'white' && "bg-gradient-to-r from-slate-50 to-slate-100",
-        "flex h-auto flex-col gap-5", "hover:scale-102 rounded-3xl p-4 duration-300 transition-all w-full max-w-[450px] min-w-[150px] cursor-pointer")}>
+        "flex h-auto flex-col justify-between", "hover:scale-102 rounded-3xl p-4 duration-300 transition-all w-full max-w-[450px] min-w-[150px] cursor-pointer")}>
             <section className='flex flex-row justify-between items-center'>
                 <h1 className={cn(variant === 'green' && 'text-white' , variant === 'white' && 'text-black', 'text-xl')}>
                     {title}
@@ -47,7 +47,9 @@ export function PrikazNalogaItem({variant,title,href,logo,className,number,text,
             </section>
 
             <section>
-                <p className={cn(variant === 'green' && 'text-white' , variant === 'white', 'text-8xl  font-medium')}>
+                <p className={cn(variant === 'green' && 'text-white' , variant === 'white', 'text-8xl  font-medium',
+                    number > 999 && "text-8xl"
+                )}>
                     {number}
                 </p>
             </section>

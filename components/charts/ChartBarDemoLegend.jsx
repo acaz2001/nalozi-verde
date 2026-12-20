@@ -66,7 +66,7 @@ export default function ChartBarDemoLegend({data}) {
         <div className="flex flex-1 flex-col justify-center gap-1 px-6 pt-4 pb-3 sm:py-0!">
           <CardTitle className="text-xl">Prikaz podataka - broj nalog i cene.</CardTitle>
           <CardDescription className="text-sm">
-            Showing total visitors for the last 3 months
+            Cela godina statistika broj naloga i ukupna zarada.
           </CardDescription>
         </div>
         <div className="flex">

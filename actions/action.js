@@ -219,6 +219,38 @@ export async function sviNaloziPoMesecu(mesecArg) {
   
 }
 
+export async function ukupanBrojNalogaPoMesecu(mesecArg) {  // pr. decembar - 15 , vraca lengt od naloga za taj mesec
+
+  try {
+    await dbConnect();
+    let regex = new RegExp(mesecArg,"i");
+    const nalozi = await Nalozi.countDocuments({datum: regex});
+
+    return NextResponse.json(nalozi,{ message: "ukupanBrojNalogaPoMesecu uspesno"}, {status: 200})
+  }
+  catch(error) {
+    return NextResponse.json({ error: `Error ukupanBrojNalogaPoMesecu pri trezenju naloga po mesecu ${mesecArg}` }, { status: 500 });
+    
+  }
+  
+}
+
+export async function ukupanBrojNeUradjenihNalogaPoMesecu(mesecArg) {  // pr. decembar - 15 , vraca lengt od naloga koji nisu uradjeni za taj mesec
+
+  try {
+    await dbConnect();
+    let regex = new RegExp(mesecArg,"i");
+    const nalozi = await Nalozi.countDocuments({datum: regex, stanjeNaloga:"nijeUradjen"});
+
+    return NextResponse.json(nalozi,{ message: "ukupanBrojNeUradjenihNalogaPoMesecu uspesno"}, {status: 200})
+  }
+  catch(error) {
+    return NextResponse.json({ error: `Error ukupanBrojNeUradjenihNalogaPoMesecu pri trezenju naloga po mesecu ${mesecArg}` }, { status: 500 });
+    
+  }
+  
+}
+
 export async function getNaloziLength(datum) {
   try{
     await dbConnect();
@@ -244,6 +276,21 @@ export async function getCenaSvihNalogaPoMesecu(datum) {
   }
   catch(err) {
     return NextResponse.json({ error: `Error getCenaSvihNalogaPoMesecu pri trezenju naloga po mesecu ${datum}` }, { status: 500 });
+    
+  }
+}
+
+export async function getNaloziUkupnaZaradaZaMesec(datum) {
+  try{
+    await dbConnect();
+    let regex = new RegExp(datum,"i");
+    const res = await Nalozi.find({datum: regex , placeno: true}).select('ukupnaCena');
+    const cena = res.reduce((n,{ukupnaCena}) => n + ukupnaCena, 0)
+    return NextResponse.json(cena,{ message: "getNaloziUkupnaZaradaZaMesec uspesno"}, {status: 200})
+
+  }
+  catch(err) {
+    return NextResponse.json({ error: `Error getNaloziUkupnaZaradaZaMesec pri trezenju naloga po mesecu ${datum}` }, { status: 500 });
     
   }
 }

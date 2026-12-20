@@ -71,3 +71,19 @@ export async function kabineNaloziPoMesecimaUradjeniNalozi(mesecArg) {
   }
   
 }
+
+export async function ukupanBrojKabinaPoMesecu(mesecArg) {  // pr. decembar - 15 , vraca lengt od naloga za taj mesec
+
+  try {
+    await dbConnect();
+    let regex = new RegExp(mesecArg,"i");
+    const nalozi = await KabineNalozi.countDocuments({datum: regex});
+
+    return NextResponse.json(nalozi,{ message: "ukupanBrojKabinaPoMesecu uspesno"}, {status: 200})
+  }
+  catch(error) {
+    return NextResponse.json({ error: `Error ukupanBrojKabinaPoMesecu pri trezenju naloga po mesecu ${mesecArg}` }, { status: 500 });
+    
+  }
+  
+}

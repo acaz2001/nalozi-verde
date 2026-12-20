@@ -1,11 +1,12 @@
 import { Naslov} from "../components/typography/Kontent"
 // import { PDFViewer } from "@react-pdf/renderer";
 // import MyDocument from "../components/pdf/MyDocument"
-import {getNaloziPoMesecima, sviNaloziPoMesecu, getNaloziLength,getCenaSvihNalogaPoMesecu} from "../actions/action"
+import {getNaloziUkupnaZaradaZaMesec,getNaloziPoMesecima,ukupanBrojNeUradjenihNalogaPoMesecu, ukupanBrojNalogaPoMesecu, sviNaloziPoMesecu, getNaloziLength,getCenaSvihNalogaPoMesecu} from "../actions/action"
 import { unstable_cache } from "next/cache";
+import { ukupanBrojKabinaPoMesecu } from "@/actions/kabine/action";
 import {LayoutDashboard, ClipboardList, CalendarDays, ChartNoAxesColumn} from 'lucide-react'
 import HomeDashboard from "../components/dashboard/HomeDashboard"
-
+import moment from "moment";
 
 const test = {
   ime: 'Aca Zivkovic',
@@ -69,6 +70,15 @@ const test = {
 //   return res.json();
 // }
 
+moment.locale('sr')
+let date = moment();
+// let datum = date.format("MMMM DD YYYY")
+let mesec = date.format("MMMM")
+
+async function fetchBrojNalozaZaMesec (mesec) {
+  const res = await ukupanBrojNalogaPoMesecu(mesec);
+  return res.json();
+}
 
 async function fetchNaloziLength (datum) {
   const res = await getNaloziLength(datum);
@@ -80,11 +90,31 @@ async function fetchGetCenaSvihNalogaPoMesecu (datum) {
   return res.json();
 }
 
+async function fetchUkupanBrojNeUradjenihNalogaPoMesecu (datum) {
+  const res = await ukupanBrojNeUradjenihNalogaPoMesecu(datum);
+  return res.json();
+}
+
+async function fetchUkupanBrojKabinaPoMesecu (datum) {
+  const res = await ukupanBrojKabinaPoMesecu(datum);
+  return res.json();
+}
+
+async function fetchGetNaloziUkupnaZaradaZaMesec (datum) {
+  const res = await getNaloziUkupnaZaradaZaMesec(datum);
+  return res.json();
+}
+
+
 
 
 export default async function Home() {
-  // const naloziPoMesecima = await fetchNaloziPoMesecima()
+  const naloziPoMesecima = await fetchBrojNalozaZaMesec(mesec);
+  const brojNeUradjenihNalogaZaMesec = await fetchUkupanBrojNeUradjenihNalogaPoMesecu(mesec);
+  const brojKabinaNalogaPoMesecu = await fetchUkupanBrojKabinaPoMesecu(mesec);
+  const cenaNalogaZaMesec = await fetchGetNaloziUkupnaZaradaZaMesec(mesec);
   // const sviNaloziPoMesecu = unstable_cache(await fetchSviNaloziPoMesecu()) 
+
 
 function round(value, precision) {
     var multiplier = Math.pow(10, precision || 0);
@@ -140,7 +170,7 @@ function round(value, precision) {
 
   
 
-  console.log("getNaloziLength", data[10].cenaNaloga );
+  console.log("getNaloziLength", round(cenaNalogaZaMesec) );
   
 
 
@@ -151,7 +181,8 @@ function round(value, precision) {
   return (
     <div className="flex flex-col items-center justify-center  font-sans ">
       <main className="w-full max-w-[1850px] mx-auto px-10">
-        <HomeDashboard data={data}/>
+        <HomeDashboard data={data} mesec={mesec} brojNalogaZaOvajMesec={naloziPoMesecima} brojNeUradjenihNalogaZaMesec={brojNeUradjenihNalogaZaMesec}
+        brojKabinaNalogaPoMesecu={brojKabinaNalogaPoMesecu} cenaNalogaZaMesec={round(cenaNalogaZaMesec)}/>
       </main>
       
       
