@@ -8,56 +8,8 @@ import {LayoutDashboard, ClipboardList, CalendarDays, ChartNoAxesColumn} from 'l
 import HomeDashboard from "../components/dashboard/HomeDashboard"
 import moment from "moment";
 
-const test = {
-  ime: 'Aca Zivkovic',
-  brojTelefona: '0603170707',
-  datum: 'novembar 28 2026',
-  proizvod: [
-    {
-      imeProizvoda: 'Flot 4mm',
-      obradaProizvoda: 'Kp obrada',
-      sirinaProizvoda: 200,
-      duzinaProizvoda: 200,
-      uslugaProizvoda: 'Montaza u radnji',
-      brojKomadaProizvoda: 3,
-      cena: 15000,
-      _id: 15456415  
-    },
-    {
-      imeProizvoda: 'Flot 4mm',
-      obradaProizvoda: 'Kp obrada',
-      sirinaProizvoda: 200,
-      duzinaProizvoda: 200,
-      uslugaProizvoda: 'Montaza u radnji',
-      brojKomadaProizvoda: 3,
-      cena: 15000,
-      _id: 15456415  
-    },
-    {
-      imeProizvoda: 'Flot 4mm',
-      obradaProizvoda: 'Kp obrada',
-      sirinaProizvoda: 110,
-      duzinaProizvoda: 110,
-      uslugaProizvoda: 'Montaza u radnji',
-      brojKomadaProizvoda: 3,
-      cena: 3000,
-      _id: 15456415  
-    },
-  ],
-  ram: [
-    {
-      staklo: "ogledalo4mm",
-      sifraRama: "720-55",
-      sirina: 100,
-      duzina: 100,
-      paspatuBoja: "nema",
-      cenaRama: 8450
-    }
-  ],
-  ukupnaCena: 15000,
-  _id: 'p65j465jk456'
-
-}
+export const dynamic = "force-dynamic";
+export const fetchCache = "force-no-store";
 
 // async function fetchNaloziPoMesecima() {
 //   const res = await getNaloziPoMesecima();
@@ -113,8 +65,8 @@ export default async function Home() {
   const brojNeUradjenihNalogaZaMesec = await fetchUkupanBrojNeUradjenihNalogaPoMesecu(mesec);
   const brojKabinaNalogaPoMesecu = await fetchUkupanBrojKabinaPoMesecu(mesec);
   const cenaNalogaZaMesec = await fetchGetNaloziUkupnaZaradaZaMesec(mesec);
-  const beleskePodaci = (await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/beleska`, {method:"GET"})).json();
-
+  const beleske = (await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/beleska`, {method:"GET"})).json();
+  const beleskePodaci = await beleske;
   // const sviNaloziPoMesecu = unstable_cache(await fetchSviNaloziPoMesecu()) 
 
 
@@ -172,9 +124,6 @@ function round(value, precision) {
 
   
 
-  console.log("getNaloziLength", await beleskePodaci );
-  
-
 
 
   
@@ -185,7 +134,7 @@ function round(value, precision) {
       <main className="w-full max-w-[1850px] mx-auto px-10">
         <HomeDashboard data={data} mesec={mesec} brojNalogaZaOvajMesec={naloziPoMesecima} brojNeUradjenihNalogaZaMesec={brojNeUradjenihNalogaZaMesec}
         brojKabinaNalogaPoMesecu={brojKabinaNalogaPoMesecu} cenaNalogaZaMesec={round(cenaNalogaZaMesec)}
-        beleskePodaci={await beleskePodaci}/>
+        beleskePodaci={beleskePodaci}/>
       </main>
       
       
