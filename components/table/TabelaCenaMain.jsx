@@ -142,7 +142,7 @@ function TabelaCenaMain({podaci}) {
             key={invoice._id} 
             className={`item ${invoice === draggingItem ? 'dragging' : ''} border-y border-gray-600/40 flex flex-row w-full justify-between`}>
                 {/*ime polja */}
-                <TableCell className="relative font-medium text-wrap md:w-[75px] md:min-w-[60px] md:max-w-[75px] border-r border-gray-600/40 bg-gray-400/40">
+                <TableCell className="text-clip relative font-medium text-wrap md:w-[75px] md:min-w-[60px] md:max-w-[75px] border-r border-gray-600/40 bg-gray-400/40">
                   {invoice.label}
                   <span className='absolute bottom-2 left-2 cursor-pointer'>
                     <Grip size={15}/>

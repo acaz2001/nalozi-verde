@@ -7,17 +7,23 @@ import { toast } from 'sonner'
 import { Controller, useForm } from "react-hook-form"
 import { Input } from "@/components/ui/input"
 import { Textarea } from '../ui/textarea'
+import PodsetnikNapraviForma from './PodsetnikNapraviForma'
 
 
 function Podsetnik () {
     return (
-        <main className='grid grid-cols-2 grid-rows-3 gap-4'>
-            <PodsetnikItem />
-            <PodsetnikItem />
-            <PodsetnikItem />
-            <PodsetnikItem />
+        <div className='flex flex-col gap-4 justify-between'>         
+            <main className='grid grid-cols-3 grid-rows-2 gap-4'>
+                <PodsetnikItem />
+                <PodsetnikItem />
+                <PodsetnikItem />
 
-        </main>
+            </main>
+
+            <main>
+                <PodsetnikNapraviForma/>
+            </main>
+        </div>
     )
 }
 
@@ -45,28 +51,28 @@ function PodsetnikItem() {
     }
 
     function onSubmit(data) {
-    toast("You submitted the following values:", {
-      description: (
-        <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-          <code>{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
-      position: "bottom-right",
-      classNames: {
-        content: "flex flex-col gap-2",
-      },
-      style: {
-        "--border-radius": "calc(var(--radius)  + 4px)",
-      },
-    })
+        toast("You submitted the following values:", {
+        description: (
+            <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
+            <code>{JSON.stringify(data, null, 2)}</code>
+            </pre>
+        ),
+        position: "bottom-right",
+        classNames: {
+            content: "flex flex-col gap-2",
+        },
+        style: {
+            "--border-radius": "calc(var(--radius)  + 4px)",
+        },
+        })
   }
 
   return (
-    <Card className='bg-[#f3c5c5] p-5 rounded-2xl w-full max-w-[500px] h-fit cursor-pointer flex flex-row justify-between '>
+    <Card className='group bg-gradient-to-b from-slate-100 to-green-500/30 p-5 rounded-2xl w-full max-w-[500px] h-fit cursor-pointer flex flex-row justify-between hover:scale-101 transition-all duration-200 delay-75'>
         <div className='flex flex-col items-start gap-4 '>
             <header className='flex flex-row items-center gap-2'>
-                <span className='bg-white p-2 rounded-full -rotate-35'> 
-                <Pin size={18}/>
+                <span className='bg-[#238354] text-white p-2 rounded-full -rotate-35 group-hover:-rotate-90 transition-all duration-200 delay-75'> 
+                <Pin size={18} />
                 </span>
                 <h1 className='italic'>
                     Sačuvano decembar 15 2026
@@ -82,7 +88,7 @@ function PodsetnikItem() {
                 </section>
 
                 <footer className='flex flex-row items-center gap-2'>
-                    <h1 className='italic'>
+                    <h1 className='italic text-xs'>
                         Datum upozorenja decembar 18 2026 9:00h
                     </h1>
                 </footer>
@@ -99,6 +105,7 @@ function PodsetnikItem() {
                             id="form-input-tekst"
                             aria-invalid={fieldState.invalid}
                             className='md:text-2xl p-0 mb-3 w-full max-w-[100%]'
+                            
                         />
 
                     )}

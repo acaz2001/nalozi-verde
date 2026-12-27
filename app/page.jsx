@@ -113,6 +113,8 @@ export default async function Home() {
   const brojNeUradjenihNalogaZaMesec = await fetchUkupanBrojNeUradjenihNalogaPoMesecu(mesec);
   const brojKabinaNalogaPoMesecu = await fetchUkupanBrojKabinaPoMesecu(mesec);
   const cenaNalogaZaMesec = await fetchGetNaloziUkupnaZaradaZaMesec(mesec);
+  const beleskePodaci = (await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/beleska`, {method:"GET"})).json();
+
   // const sviNaloziPoMesecu = unstable_cache(await fetchSviNaloziPoMesecu()) 
 
 
@@ -170,7 +172,7 @@ function round(value, precision) {
 
   
 
-  console.log("getNaloziLength", round(cenaNalogaZaMesec) );
+  console.log("getNaloziLength", await beleskePodaci );
   
 
 
@@ -182,7 +184,8 @@ function round(value, precision) {
     <div className="flex flex-col items-center justify-center  font-sans ">
       <main className="w-full max-w-[1850px] mx-auto px-10">
         <HomeDashboard data={data} mesec={mesec} brojNalogaZaOvajMesec={naloziPoMesecima} brojNeUradjenihNalogaZaMesec={brojNeUradjenihNalogaZaMesec}
-        brojKabinaNalogaPoMesecu={brojKabinaNalogaPoMesecu} cenaNalogaZaMesec={round(cenaNalogaZaMesec)}/>
+        brojKabinaNalogaPoMesecu={brojKabinaNalogaPoMesecu} cenaNalogaZaMesec={round(cenaNalogaZaMesec)}
+        beleskePodaci={await beleskePodaci}/>
       </main>
       
       

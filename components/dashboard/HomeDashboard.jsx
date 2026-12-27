@@ -5,11 +5,12 @@ import {AlarmClockCheck, LayoutDashboard, ClipboardList, CalendarDays, ChartNoAx
 import HomeDashboardKontrolnaTabla from "./HomeDashboardKontrolnaTabla"
 import HomeLeftSidebar from "../dashboard/HomeLeftSidebar"
 import Podsetnik from "../dashboard/Podsetnik"
+import BeleskeContainer from "../beleske/BeleskeContainer"
+import BeleskaNovaForma from "../../components/forms/BeleskaNovaForma"
 
-
-function HomeDashboard({data,mesec,brojNalogaZaOvajMesec,brojNeUradjenihNalogaZaMesec,brojKabinaNalogaPoMesecu,cenaNalogaZaMesec}) {
+function HomeDashboard({data,mesec,brojNalogaZaOvajMesec,brojNeUradjenihNalogaZaMesec,brojKabinaNalogaPoMesecu,cenaNalogaZaMesec, beleskePodaci}) {
     const [activeLink, setActiveLink] = useState(0);
-    const [activeDashboard, setActiveDashboard] = useState("Podsetnik")
+    const [activeDashboard, setActiveDashboard] = useState("Kontrolna tabla")
 
     const linksMenu = [
       {icon: <LayoutDashboard size={19} />, label: 'Kontrolna tabla'},
@@ -26,15 +27,14 @@ function HomeDashboard({data,mesec,brojNalogaZaOvajMesec,brojNeUradjenihNalogaZa
     ]
 
     console.log("activeLink", activeLink);
-    console.log("activeDashboard", activeDashboard);
     
 
     const renderDashboard = function() {
         switch(activeDashboard) {
             case "Kontrolna tabla" : return <HomeDashboardKontrolnaTabla data={data} mesec={mesec} brojNalogaZaOvajMesec={brojNalogaZaOvajMesec} brojNeUradjenihNalogaZaMesec={brojNeUradjenihNalogaZaMesec} brojKabinaNalogaPoMesecu={brojKabinaNalogaPoMesecu} cenaNalogaZaMesec={cenaNalogaZaMesec}/>  
-            case "Beleške" : return <div>Beleske</div>;
+            case "Beleške" : return <div className='flex flex-col justify-between gap-4 '><BeleskeContainer beleskePodaci={beleskePodaci}/> <BeleskaNovaForma /></div>;
             case "Kalendar" : return <HomeDashBoardCalendar />;
-            case "Podsetnik" : return <Podsetnik />;
+            case "Podsetnik" : return <Podsetnik/>;
             case "Podesavanja" : return <div>Podesavanja</div>;
             case "Informacije" : return <div>Informacije</div>;
             case "Odjavi se" : return <div>Odjavi se</div>;

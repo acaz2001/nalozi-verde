@@ -19,6 +19,7 @@
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
     "date-fns": "^4.4.0",
+    "lodash": "^4.18.1",
     "lucide-react": "^1.80.0",
     "moment": "^2.31.0",
     "moment-timezone": "^0.6.6",

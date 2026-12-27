@@ -10,7 +10,7 @@ export async function POST(request) {
     await dbConnect();
     const newTask = await request.json();
     const task = await Proizvodi.create(newTask);
-    revalidatePath("/tabela-cena");
+    revalidatePath("/tabela-cena", "page" );
     return NextResponse.json({data:task},{status:201})
   } catch(err) {
     console.log(err)

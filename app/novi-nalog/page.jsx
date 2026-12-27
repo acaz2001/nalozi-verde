@@ -3,11 +3,17 @@ import {FormProviderCreateCourse} from '../../components/forms/forms'
 import {NoviNalog2} from '../../components/forms/NoviNalogForma2'
 import { fetchKlijenti } from '../../actions/action'
 import { getProizvodiZaTabele } from '@/actions/tabela/action'
+import { getTabelaLajsne } from '@/actions/tabela/action.lajsne'
 
 export const dynamic = 'force-dynamic'
 
 async function getKlijenti() {
   const res = await fetchKlijenti();
+  return res.json();
+}
+
+async function getLajsnePodaci() {
+  const res = await getTabelaLajsne();
   return res.json();
 }
 
@@ -20,6 +26,7 @@ async function fetchProizvodiZaTabele(params) {
 async function NoviNalogPage() {
   const klijenti = await getKlijenti(); // klijenti je array of objects
   const podaciTabele = await fetchProizvodiZaTabele();
+  const podaciLajsneTabela = await getLajsnePodaci();
 
   console.log("Novi nalog test:", podaciTabele);
   
@@ -30,7 +37,7 @@ async function NoviNalogPage() {
         <FormProviderCreateCourse>
           <div className='px-5'>
             
-            <NoviNalog2 klijenti={klijenti} podaciTabele={podaciTabele}/>
+            <NoviNalog2 klijenti={klijenti} podaciTabele={podaciTabele} podaciLajsneTabela={podaciLajsneTabela}/>
           </div>
         
       </FormProviderCreateCourse>

@@ -13,11 +13,16 @@ import TabelaCenaMain from "../../components/table/TabelaCenaMain"
 import Proizvodi from "../../lib/models/Proizvodi"
 import dbConnect from '@/lib/db'
 import {getProizvodiZaTabele} from "../../actions/tabela/action"
-import {FormProviderTabelaNapraviKolonu} from "../../components/forms/tabela/tabelaFormSetup"
-import NovaTabela from "../../components/forms/tabela/NovaTabela"
+import {getTabelaLajsne} from "../../actions/tabela/action.lajsne"
+import TabeleCenaProizvoda from "../../components/TabeleCenaProizvoda"
 
 async function handleProizvodiZaTabele() {
   const res = await getProizvodiZaTabele();
+  return res.json() || [];
+}
+
+async function handleGetTabelaLajsne() {
+  const res = await getTabelaLajsne();
   return res.json() || [];
 }
 
@@ -26,17 +31,14 @@ async function handleProizvodiZaTabele() {
 
 async function TabelaCenaPage() {
   const tabelaPodaci = await handleProizvodiZaTabele();
-  const update = await handleProizvodiZaTabele();
+  const tabelaLajsne = await handleGetTabelaLajsne();
+  // const update = await handleProizvodiZaTabele();
 
   
   return (
     <div className='w-full'>
-        <main className='max-w-[1650px] mx-auto px-10 flex flex-col gap-15 items-center'>
-            <TabelaCenaMain podaci={tabelaPodaci}/>
-        
-            <FormProviderTabelaNapraviKolonu>
-              <NovaTabela />
-            </FormProviderTabelaNapraviKolonu>
+        <main className='max-w-[1650px] mx-auto px-10 mb-20'>
+            <TabeleCenaProizvoda tabelaPodaci={tabelaPodaci} tabelaLajsne={tabelaLajsne}/>
         </main>
     </div>
 

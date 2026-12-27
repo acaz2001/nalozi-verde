@@ -50,7 +50,7 @@ console.log("DATE JE search:",datum);
 
 
 // 
-export const NoviNalog2 = ({klijenti, podaciTabele} ) => {
+export const NoviNalog2 = ({klijenti, podaciTabele, podaciLajsneTabela} ) => {
   const [izabraniProizvod, setIzabraniProizvod] = useState({})
   const [izabranoImeProizvoda, setIzabranoImeProizvoda] = useState('')
   const [izabranaRupa, setIzabranaRupa] = useState('')
@@ -435,7 +435,7 @@ export const NoviNalog2 = ({klijenti, podaciTabele} ) => {
             </FieldGroup>
 
             <FieldGroup>
-              <Ram izabraniProizvodi={izabraniProizvodi} setIzabraniProizvodi={setIzabraniProizvodi}/>
+              <Ram izabraniProizvodi={izabraniProizvodi} setIzabraniProizvodi={setIzabraniProizvodi} podaciTabele={podaciTabele} podaciLajsneTabela={podaciLajsneTabela}/>
             </FieldGroup>
 
             <Controller
@@ -512,34 +512,10 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele}) => {
   
    
 
-  //  const sveObrade = proizvodi.flatMap((p) => p.obrade ?? []);
+  // const sveObrade = proizvodi.flatMap((p) => p.obrade ?? []);
   const sveObrade = podaciTabele.flatMap((p) => p.obrade ?? []);
 
-   
-   
-    
-    const rupeProizvoda = rupe.flatMap((p) => p ?? []);
 
-    //
-    const cenaRupe = izabraniProizvodi.map(({fiRupe}) => {
-      const pronadjenaRupa = rupeProizvoda.find(
-        (rupa) => rupa.value === fiRupe
-      );
-
-      return {
-        value: fiRupe,
-        cena: pronadjenaRupa?.cena ?? null,
-      };
-    })
-
-    
-    
-    //
-    const brojRupa = izabraniProizvodi.map(({brojRupa}) => brojRupa);
-    //
-    const fiRupa = izabraniProizvodi.flatMap((p) => p.rupe ?? []); // drzi array u kojima su vrednosti svih rupa u formi
-    {/*  */}
-    const proizvodRupeForma = izabraniProizvodi.map((m) => m.rupe); // array of arrays, 0 : (2) [{…}, {…}] , 1 : [{…}], 
 
     const noviArray = Object.values(izabraniProizvodi).map(
       //
@@ -561,11 +537,6 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele}) => {
       }
     })
 
-    {/*  */}
-    let testCenaRupa = testRupe?.map(({cena,brojRupa}) => cena * brojRupa)
-    {/*  */}
-    let sum = testCenaRupa?.reduce((accumulator, currentValue) => accumulator+currentValue,0);
-    
     
     const proizvodWatch = watch("proizvod");
    
@@ -576,12 +547,18 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele}) => {
     }
     // const sveUslugeProizvoda = proizvodi.flatMap((p) => p.uslugeProizvoda ?? []);
     const sveUslugeProizvoda = podaciTabele.flatMap((p) => p.uslugeProizvoda ?? []);
+
    
-    
+
+
+
     const watchBrojProuizvoda = fields.map((_,index) => proizvodWatch[index].brojKomadaProizvoda)
     const watchDodatnoZaNaplatu = fields.map((_, index) => izabraniProizvodi[index]?.dodatnoZaNaplatuProizvod)
 
     function cenaProizvoda(index) {
+      const testIzabraniProizvod = podaciTabele.find((el) => el.value === izabraniProizvodi[index]?.imeProizvoda)
+      const rupeArrayZaIzabraniProizvod = testIzabraniProizvod?.rupe || []
+
       const proizvod = izabraniProizvodi[index];
       const ceneProizvoda = noviArray.map((value) => {
         const pronadjenaObrada = sveObrade.find(
@@ -597,14 +574,14 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele}) => {
        //rupeProizvoda return array of objects
        {/*  */}
       const rupeProizvoda = izabraniProizvodiArray[index]?.rupe?.map(({fiRupe, brojRupa}) => {
-          const sveRupe = rupe.find(
-            (r) => r.value === fiRupe
-          )
-          return {
-            value: fiRupe,
-            cena: sveRupe?.cena,
-            brojRupa: brojRupa
-          }
+      const sveRupe = rupeArrayZaIzabraniProizvod.find(
+        (r) => r.value === fiRupe
+      )
+      return {
+        value: fiRupe,
+        cena: sveRupe?.cena || 0,
+        brojRupa: brojRupa
+      }
       }) 
       {/*  */}
       let ceneRupa = rupeProizvoda?.map(({cena,brojRupa}) => cena * brojRupa)
@@ -1153,7 +1130,7 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele}) => {
                 
             </FieldGroup>
             {/*  */}
-            <ManageNotes proizvodIndex={proizvodIndex} setIzabraniProizvodi={setIzabraniProizvodi} izabraniProizvodi={izabraniProizvodi}/>
+            <ManageNotes podaciTabele={podaciTabele} proizvodIndex={proizvodIndex} setIzabraniProizvodi={setIzabraniProizvodi} izabraniProizvodi={izabraniProizvodi}/>
             <div className='text-red-600 text-sm mt-1'>
               {/* Error: Chapter notes */}
               {errors.proizvod?.[proizvodIndex]?.rupe?.message}
@@ -1185,7 +1162,7 @@ const Proizvod = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele}) => {
 }
 
 //
-const ManageNotes = ({ proizvodIndex,setIzabraniProizvodi,izabraniProizvodi }) => {
+const ManageNotes = ({ podaciTabele, proizvodIndex,setIzabraniProizvodi,izabraniProizvodi }) => {
   const {
     register,
     control,
@@ -1219,6 +1196,8 @@ const azurirajRupu = (proizvodIndex, rupaIndex, promene) => {
   });
 };
 
+const testIzabraniProizvod = podaciTabele.find((el) => el.value === izabraniProizvodi[proizvodIndex]?.imeProizvoda)
+const rupeArrayZaIzabraniProizvod = testIzabraniProizvod?.rupe || []
   
 
   const { append, remove, fields } = useFieldArray({
@@ -1272,7 +1251,7 @@ const azurirajRupu = (proizvodIndex, rupaIndex, promene) => {
                           <SelectValue placeholder="Izaberi proizvod" />
                       </SelectTrigger>
                       <SelectContent>
-                      {rupe.map((p) => (
+                      {rupeArrayZaIzabraniProizvod.map((p) => (
                           <SelectItem key={p.value} value={p.value}>
                           {p.label}
                           </SelectItem>
@@ -1339,7 +1318,7 @@ const azurirajRupu = (proizvodIndex, rupaIndex, promene) => {
 
 
 {/*  */}
-const Ram = ({izabraniProizvodi, setIzabraniProizvodi}) => {
+const Ram = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele, podaciLajsneTabela}) => {
   const {
     register,
     control,
@@ -1354,12 +1333,27 @@ const Ram = ({izabraniProizvodi, setIzabraniProizvodi}) => {
     control,
   })
 
+  const searchKeys = ["flot2mm","antirefleks2mm", "ogledalo4mm", "ogledalosivo4mm", "ogledalobronza4mm"]; // search po ovim vrednostima za const ispod
+  const stakloZaRam = podaciTabele.filter(obj => searchKeys.includes(obj.value)).map((m) => m); //vraca array of objects [{_id: '6b23880a07e0436249f4e626', label: 'Flot 2mm', value: 'flot2mm'} ....] 
+
+
+  const r = stakloZaRam.flatMap(({obrade}) => obrade)
+  console.log("podaci tabele", podaciLajsneTabela);
+  
+  
+  
   //Izracunavanje cene za ram
   const watchRam = watch('ram'); // array of objects
+  console.log("watchRam",watchRam);
+
   const cenaStakla = watchRam && watchRam?.map((value) => { // array of objects
-    const r = ramStaklo.flatMap(({obrade}) => obrade)
+    // const r = ramStaklo.flatMap(({obrade}) => obrade)
+    // const cenaR = r.find((element) => 
+    //   element.value === value.staklo
+    // )
+     const r = stakloZaRam.flatMap(({obrade}) => obrade)
     const cenaR = r.find((element) => 
-      element.value === value.staklo
+      element.value.includes(value.staklo)
     )
 
     return {
@@ -1368,7 +1362,7 @@ const Ram = ({izabraniProizvodi, setIzabraniProizvodi}) => {
     }
   })
   const cenaRama = watchRam && watchRam?.map((value) => { // array of objects
-    const r = ramSifra.find((el) => el.value === value.sifraRama)
+    const r = podaciLajsneTabela.find((el) => el.oznaka === value.sifraRama)
 
     return {
       value: value.sifraRama,
@@ -1534,10 +1528,10 @@ const Ram = ({izabraniProizvodi, setIzabraniProizvodi}) => {
                               <SelectItem value='auto'>
                                 Auto
                               </SelectItem>
-                            {ramSifra.map((p) => (
-                                <SelectItem key={p.value} value={p.value} 
+                            {podaciLajsneTabela.map((p) => (
+                                <SelectItem key={p._id} value={p.oznaka} 
                                 >
-                                {p.label}
+                                {p.oznaka}
                                 </SelectItem>
                             ))}
                             </SelectContent>
