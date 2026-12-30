@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from 'react'
+import React, { Suspense, useState } from 'react'
 import HomeDashBoardCalendar from "./HomeDashBoardCalendar"
 import {AlarmClockCheck, LayoutDashboard, ClipboardList, CalendarDays, ChartNoAxesColumn, Settings,SquareArrowRightExit,Info } from 'lucide-react'
 import HomeDashboardKontrolnaTabla from "./HomeDashboardKontrolnaTabla"
@@ -7,6 +7,9 @@ import HomeLeftSidebar from "../dashboard/HomeLeftSidebar"
 import Podsetnik from "../dashboard/Podsetnik"
 import BeleskeContainer from "../beleske/BeleskeContainer"
 import BeleskaNovaForma from "../../components/forms/BeleskaNovaForma"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
+
 
 function HomeDashboard({data,mesec,brojNalogaZaOvajMesec,brojNeUradjenihNalogaZaMesec,brojKabinaNalogaPoMesecu,cenaNalogaZaMesec, beleskePodaci}) {
     const [activeLink, setActiveLink] = useState(0);
@@ -42,13 +45,29 @@ function HomeDashboard({data,mesec,brojNalogaZaOvajMesec,brojNeUradjenihNalogaZa
     }
     
 
+
   return (
     <div className="w-full flex flex-row justify-start gap-5">
         <HomeLeftSidebar activeLink={activeLink} general={general} linksMenu={linksMenu} setActiveLink={setActiveLink}
         activeDashboard={activeDashboard} setActiveDashboard={setActiveDashboard} />
-        {renderDashboard()}
+        <Suspense fallback={<SkeletonDashboard/>}>
+          {renderDashboard()}
+        </Suspense>
       </div>
   )
 }
 
 export default HomeDashboard
+
+
+function SkeletonDashboard () {
+  <Card className="w-full max-w-xs">
+      <CardHeader>
+        <Skeleton className="h-4 w-2/3" />
+        <Skeleton className="h-4 w-1/2" />
+      </CardHeader>
+      <CardContent>
+        <Skeleton className="aspect-video w-full" />
+      </CardContent>
+    </Card>
+}

@@ -1,18 +1,20 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { Suspense, useState } from 'react'
 import TabelaCenaMain from "./table/TabelaCenaMain"
 import TabelaLajsneMain from "./table/TabelaLajsneMain"
+import TabelaPaspatuMain from "./table/TabelaPaspatuMain"
 import {FormProviderTabelaNapraviKolonu} from "./forms/tabela/tabelaFormSetup"
 import NovaTabela from "./forms/tabela/NovaTabela"
 import NovaLajsna from "./forms/tabela/NovaLajsna"
+import PaspatuNovaForma from "../components/forms/PaspatuNovaForma"
 import { Button } from './ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip'
 import { cn } from 'cn'
 import { useSearchParams } from 'next/navigation'
 
 
-function TabeleCenaProizvoda({tabelaPodaci, tabelaLajsne}) {
+function TabeleCenaProizvoda({tabelaPodaci, tabelaLajsne, tabelePaspatu}) {
     const searchParams = useSearchParams()
     const [aktivnaTabela, setAktivnaTabela] = useState("proizvodi")
 
@@ -30,6 +32,14 @@ function TabeleCenaProizvoda({tabelaPodaci, tabelaLajsne}) {
                 <>
                     <TabelaLajsneMain podaci={tabelaLajsne}/>
                     <NovaLajsna />
+                </>
+            )
+            case "paspatu" : return (
+                <>
+                    <Suspense fallback={"Loading"}>
+                        <TabelaPaspatuMain podaci={tabelePaspatu}/>
+                    </Suspense>
+                    <PaspatuNovaForma />
                 </>
             )
         }
@@ -57,6 +67,17 @@ function TabeleCenaProizvoda({tabelaPodaci, tabelaLajsne}) {
                     </Button>
                     <TooltipContent >
                         <p>Prikaz cena ramova</p>
+                    </TooltipContent>
+                </TooltipTrigger>
+            </Tooltip>
+            <Tooltip>
+                <TooltipTrigger >
+                    <Button variant={'secondary'} onClick={() => setAktivnaTabela("paspatu")}  
+                    className={cn("cursor-pointer" , aktivnaTabela === "paspatu" && "bg-green-500 text-white font-bold")}>
+                        Tabela paspatua
+                    </Button>
+                    <TooltipContent >
+                        <p>Prikaz cena paspatua</p>
                     </TooltipContent>
                 </TooltipTrigger>
             </Tooltip>

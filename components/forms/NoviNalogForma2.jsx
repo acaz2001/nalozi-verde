@@ -50,7 +50,7 @@ console.log("DATE JE search:",datum);
 
 
 // 
-export const NoviNalog2 = ({klijenti, podaciTabele, podaciLajsneTabela} ) => {
+export const NoviNalog2 = ({klijenti, podaciTabele, podaciLajsneTabela, podaciPaspatuTabela} ) => {
   const [izabraniProizvod, setIzabraniProizvod] = useState({})
   const [izabranoImeProizvoda, setIzabranoImeProizvoda] = useState('')
   const [izabranaRupa, setIzabranaRupa] = useState('')
@@ -435,7 +435,7 @@ export const NoviNalog2 = ({klijenti, podaciTabele, podaciLajsneTabela} ) => {
             </FieldGroup>
 
             <FieldGroup>
-              <Ram izabraniProizvodi={izabraniProizvodi} setIzabraniProizvodi={setIzabraniProizvodi} podaciTabele={podaciTabele} podaciLajsneTabela={podaciLajsneTabela}/>
+              <Ram izabraniProizvodi={izabraniProizvodi} setIzabraniProizvodi={setIzabraniProizvodi} podaciTabele={podaciTabele} podaciLajsneTabela={podaciLajsneTabela} podaciPaspatuTabela={podaciPaspatuTabela}/>
             </FieldGroup>
 
             <Controller
@@ -1318,7 +1318,7 @@ const rupeArrayZaIzabraniProizvod = testIzabraniProizvod?.rupe || []
 
 
 {/*  */}
-const Ram = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele, podaciLajsneTabela}) => {
+const Ram = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele, podaciLajsneTabela, podaciPaspatuTabela}) => {
   const {
     register,
     control,
@@ -1370,7 +1370,7 @@ const Ram = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele, podaciLajsn
     }
   })
   const cenaPaspatua = watchRam && watchRam?.map((value) => { // array of objects
-    const r = paspatuBoja.find((el) => el.value === value.paspatuBoja)
+    const r = podaciPaspatuTabela.find((el) => el.oznaka === value.paspatuBoja)
 
     return {
       value: value.paspatuBoja,
@@ -1678,10 +1678,10 @@ const Ram = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele, podaciLajsn
                             <SelectValue placeholder="Izaberi paspatu Boju" />
                             </SelectTrigger>
                             <SelectContent>
-                            {paspatuBoja.map((p) => (
-                                <SelectItem key={p.value} value={p.value} 
+                            {podaciPaspatuTabela.map((p) => (
+                                <SelectItem key={p.oznaka} value={p.oznaka} 
                                 >
-                                {p.label}
+                                {p.oznaka}
                                 </SelectItem>
                             ))}
                             </SelectContent>
@@ -1722,10 +1722,10 @@ const Ram = ({izabraniProizvodi, setIzabraniProizvodi, podaciTabele, podaciLajsn
                             <SelectValue placeholder="Izaberi paspatu Boju" />
                             </SelectTrigger>
                             <SelectContent>
-                            {paspatuBoja.map((p) => (
-                                <SelectItem key={p.value} value={p.value} 
+                            {podaciPaspatuTabela.map((p) => (
+                                <SelectItem key={p.oznaka} value={p.oznaka} 
                                 >
-                                {p.label}
+                                {p.oznaka}
                                 </SelectItem>
                             ))}
                             </SelectContent>

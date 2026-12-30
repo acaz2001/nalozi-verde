@@ -57,7 +57,11 @@ async function fetchGetNaloziUkupnaZaradaZaMesec (datum) {
   return res.json();
 }
 
+async function fetchBeleske () {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/beleska`, {method:"GET"})
 
+  return res.json();
+}
 
 
 export default async function Home() {
@@ -65,8 +69,7 @@ export default async function Home() {
   const brojNeUradjenihNalogaZaMesec = await fetchUkupanBrojNeUradjenihNalogaPoMesecu(mesec);
   const brojKabinaNalogaPoMesecu = await fetchUkupanBrojKabinaPoMesecu(mesec);
   const cenaNalogaZaMesec = await fetchGetNaloziUkupnaZaradaZaMesec(mesec);
-  const beleske = (await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/beleska`, {method:"GET"})).json();
-  const beleskePodaci = await beleske;
+  const beleskePodaci = await fetchBeleske();
   // const sviNaloziPoMesecu = unstable_cache(await fetchSviNaloziPoMesecu()) 
 
 
