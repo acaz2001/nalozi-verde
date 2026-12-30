@@ -73,12 +73,12 @@ function PrikazNeUradjenihNaloga({query,query2,nalozi,currentPage,itemsPerPage})
         const searchCountries = Array.isArray(currentItems) ? currentItems.filter((data) => {
             return data.ime.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
             data.datum.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
-            data.telefon.toString().toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
+            data.brojTelefona.toString().toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
             data.ime.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase())
         }) : [];
         
         return (
-            <div>
+            <div className='w-full'>
                 {
                 Array.isArray(currentItems) && searchCountries.map((nalog) => {
                 return (
@@ -117,12 +117,12 @@ function PrikazUradjenihNaloga({query,query2,filterNalozi,currentPage,itemsPerPa
         const searchCountries = Array.isArray(filterNalozi) ? filterNalozi.filter((data) => {
             return data.ime.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
             data.datum.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
-            data.telefon.toString().toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
+            data.brojTelefona.toString().toLowerCase().includes(query.toLowerCase() && query2.toLowerCase()) ||
             data.ime.toLowerCase().includes(query.toLowerCase() && query2.toLowerCase())
         }) : [];
         
         return (
-            <div>
+            <div className='w-full'>
                 {
                 Array.isArray(filterNalozi) && searchCountries.map((nalog) => {
                 return (

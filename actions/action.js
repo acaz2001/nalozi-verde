@@ -295,6 +295,58 @@ export async function getNaloziUkupnaZaradaZaMesec(datum) {
   }
 }
 
+export async function analitikaGodinePoMesecima() {
+  function round(value, precision) {
+    var multiplier = Math.pow(10, precision || 0);
+    return Math.round(value * multiplier) / multiplier;
+}
+
+  const januar = await getNaloziLength('januar');
+  const februar = await getNaloziLength('februar');
+  const mart = await getNaloziLength('mart');
+  const april = await getNaloziLength('april');
+  const maj = await getNaloziLength('maj');
+  const jun = await getNaloziLength('jun');
+  const jul = await getNaloziLength('jul');
+  const avgust = await getNaloziLength('avgust');
+  const septembar = await getNaloziLength('septembar');
+  const oktobar = await getNaloziLength('oktobar');
+  const novembar = await getNaloziLength('novembar');
+  const decembar = await getNaloziLength('decembar');
+
+  const cenaJanuar = await getCenaSvihNalogaPoMesecu('januar');
+  const cenaFebruar = await getCenaSvihNalogaPoMesecu('februar');
+  const cenaMart = await getCenaSvihNalogaPoMesecu('mart');
+  const cenaApril = await getCenaSvihNalogaPoMesecu('april');
+  const cenaMaj = await getCenaSvihNalogaPoMesecu('maj');
+  const cenaJun = await getCenaSvihNalogaPoMesecu('jun');
+  const cenaJul = await getCenaSvihNalogaPoMesecu('jul');
+  const cenaAvgust = await getCenaSvihNalogaPoMesecu('avgust');
+  const cenaSeptembar = await getCenaSvihNalogaPoMesecu('septembar');
+  const cenaOktobar = await getCenaSvihNalogaPoMesecu('oktobar');
+  const cenaNovembar = await getCenaSvihNalogaPoMesecu('novembar');
+  const cenaDecembar = await getCenaSvihNalogaPoMesecu('decembar');
+
+  
+  const data=  [
+    {date: "Januar", brojNaloga: januar, cenaNaloga: round(cenaJanuar,1)},
+    {date: "Februar", brojNaloga: februar, cenaNaloga: round(cenaFebruar,1)},
+    {date: "Mart", brojNaloga: mart, cenaNaloga: round(cenaMart,1)},
+    {date: "April", brojNaloga: april, cenaNaloga: round(cenaApril,1)},
+    {date: "Maj", brojNaloga: maj, cenaNaloga: round(cenaMaj,1)},
+    {date: "Jun", brojNaloga: jun, cenaNaloga: round(cenaJun,1)},
+    {date: "Jul", brojNaloga: jul, cenaNaloga: round(cenaJul,1)},
+    {date: "Avgust", brojNaloga: avgust, cenaNaloga: round(cenaAvgust,1)},
+    {date: "Septembar", brojNaloga: septembar, cenaNaloga: round(cenaSeptembar,1)},
+    {date: "Oktobar", brojNaloga: oktobar, cenaNaloga: round(cenaOktobar,1)},
+    {date: "Novembar", brojNaloga: novembar, cenaNaloga: round(cenaNovembar, 1)},
+    {date: "Decembar", brojNaloga: decembar, cenaNaloga: round(cenaDecembar, 1)},
+  ]
+
+  return NextResponse.json(data,{ message: "Uspesno poslata analiza godine po mesecima"}, {status: 200})
+
+}
+
 //--------------KLIJENT------------------
 export async function fetchKlijenti() {
   //console.log("SERVER KLIJENTI2:" ,NextResponse.json(klijenti));

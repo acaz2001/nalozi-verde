@@ -88,8 +88,8 @@ function NalogKabinaCard({nalozi}) {
 
   return (
         <ItemGroup className="w-full  flex flex-col gap-5 relative hover:scale-101 overflow-visible 
-              transition-all duration-200 cursor-pointer border border-gray-400 my-5 rounded-2xl"
-              key={nalozi._id}>    
+          transition-all duration-200 cursor-pointer border border-gray-400 my-5 rounded-2xl"
+          key={nalozi._id}> 
             <Collapsible open={open} onOpenChange={setOpen} 
             className=" rounded-md  w-full md:p-5 p-2" >
               <CollapsibleTrigger className='w-full '> 
@@ -111,12 +111,14 @@ function NalogKabinaCard({nalozi}) {
               </Button>
             </CollapsibleTrigger>   
             <CollapsibleContent> 
-              <Item className="md:w-full w-full rounded-3xl relative mb-5 bg-transparent p-0">
+
+
+            <Item className="md:w-full w-full rounded-3xl relative mb-5 bg-transparent p-0">              
               <main className={`md:gap-5 gap-2 flex md:flex-row flex-col flex-col-reverse w-full rounded-3xl relative md:mt-0 mt-3`}>
               
-              <ItemContent className={`w-full md:p-5 p-3 md:gap-8 gap-5 rounded-2xl ${nalozi.stanjeNaloga === 'nijeUradjen' ? 'bg-[#f0f0f06f]' : 'bg-green-200' }`}>
-                <section className='md:text-4xl text-2xl font-semibold tracking-wide bg-amber-400
-                rounded-2xl p-3 md:mb-8 mb-0 flex flex-row justify-between w-full'>
+              <ItemContent className={`md:p-5 mt-3 gap-8 rounded-2xl ${nalozi.stanjeNaloga === 'nijeUradjen' ? 'bg-[#f0f0f06f]' : 'bg-green-200' }`}>
+                <section className='md:text-4xl text-2xl font-semibold tracking-wide bg-black text-white
+                        rounded-2xl p-3 flex flex-row justify-between w-full'>
                   <h1 className='flex flex-row justify-between'>
                     Kabina {nalozi.modelKabine}:
                   </h1>

@@ -1,14 +1,15 @@
 import { Naslov} from "../components/typography/Kontent"
 // import { PDFViewer } from "@react-pdf/renderer";
 // import MyDocument from "../components/pdf/MyDocument"
-import {getNaloziUkupnaZaradaZaMesec,getNaloziPoMesecima,ukupanBrojNeUradjenihNalogaPoMesecu, ukupanBrojNalogaPoMesecu, sviNaloziPoMesecu, getNaloziLength,getCenaSvihNalogaPoMesecu} from "../actions/action"
+import {getNaloziUkupnaZaradaZaMesec,getNaloziPoMesecima,ukupanBrojNeUradjenihNalogaPoMesecu, 
+  ukupanBrojNalogaPoMesecu, sviNaloziPoMesecu, getNaloziLength,getCenaSvihNalogaPoMesecu} from "../actions/action"
 import { unstable_cache } from "next/cache";
 import { ukupanBrojKabinaPoMesecu } from "@/actions/kabine/action";
+import {getSveBeleske } from "../actions/beleske/action.beleske"
 import {LayoutDashboard, ClipboardList, CalendarDays, ChartNoAxesColumn} from 'lucide-react'
 import HomeDashboard from "../components/dashboard/HomeDashboard"
 import moment from "moment";
 
-export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
 
 // async function fetchNaloziPoMesecima() {
@@ -58,10 +59,45 @@ async function fetchGetNaloziUkupnaZaradaZaMesec (datum) {
 }
 
 async function fetchBeleske () {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/beleska`, {method:"GET"})
+  const res = await getSveBeleske()
 
   return res.json();
 }
+
+async function getAnalitikaGodinePoMesecima () {
+  const res = await analitikaGodinePoMesecima();
+  return res.json();
+}
+
+const januar = await fetchNaloziLength('januar');
+const februar = await fetchNaloziLength('februar');
+const mart = await fetchNaloziLength('mart');
+const april = await fetchNaloziLength('april');
+const maj = await fetchNaloziLength('maj');
+const jun = await fetchNaloziLength('jun');
+const jul = await fetchNaloziLength('jul');
+const avgust = await fetchNaloziLength('avgust');
+const septembar = await fetchNaloziLength('septembar');
+const oktobar = await fetchNaloziLength('oktobar');
+const novembar = await fetchNaloziLength('novembar');
+const decembar = await fetchNaloziLength('decembar');
+
+
+
+
+//cene za mesec
+const cenaJanuar = await fetchGetCenaSvihNalogaPoMesecu('januar');
+const cenaFebruar = await fetchGetCenaSvihNalogaPoMesecu('februar');
+const cenaMart = await fetchGetCenaSvihNalogaPoMesecu('mart');
+const cenaApril = await fetchGetCenaSvihNalogaPoMesecu('april');
+const cenaMaj = await fetchGetCenaSvihNalogaPoMesecu('maj');
+const cenaJun = await fetchGetCenaSvihNalogaPoMesecu('jun');
+const cenaJul = await fetchGetCenaSvihNalogaPoMesecu('jul');
+const cenaAvgust = await fetchGetCenaSvihNalogaPoMesecu('avgust');
+const cenaSeptembar = await fetchGetCenaSvihNalogaPoMesecu('septembar');
+const cenaOktobar = await fetchGetCenaSvihNalogaPoMesecu('oktobar');
+const cenaNovembar = await fetchGetCenaSvihNalogaPoMesecu('novembar');
+const cenaDecembar = await fetchGetCenaSvihNalogaPoMesecu('decembar');
 
 
 export default async function Home() {
@@ -79,35 +115,6 @@ function round(value, precision) {
 }
 
 
-  const januar = await fetchNaloziLength('januar');
-  const februar = await fetchNaloziLength('februar');
-  const mart = await fetchNaloziLength('mart');
-  const april = await fetchNaloziLength('april');
-  const maj = await fetchNaloziLength('maj');
-  const jun = await fetchNaloziLength('jun');
-  const jul = await fetchNaloziLength('jul');
-  const avgust = await fetchNaloziLength('avgust');
-  const septembar = await fetchNaloziLength('septembar');
-  const oktobar = await fetchNaloziLength('oktobar');
-  const novembar = await fetchNaloziLength('novembar');
-  const decembar = await fetchNaloziLength('decembar');
-
-
-
-
-  //cene za mesec
-  const cenaJanuar = await fetchGetCenaSvihNalogaPoMesecu('januar');
-  const cenaFebruar = await fetchGetCenaSvihNalogaPoMesecu('februar');
-  const cenaMart = await fetchGetCenaSvihNalogaPoMesecu('mart');
-  const cenaApril = await fetchGetCenaSvihNalogaPoMesecu('april');
-  const cenaMaj = await fetchGetCenaSvihNalogaPoMesecu('maj');
-  const cenaJun = await fetchGetCenaSvihNalogaPoMesecu('jun');
-  const cenaJul = await fetchGetCenaSvihNalogaPoMesecu('jul');
-  const cenaAvgust = await fetchGetCenaSvihNalogaPoMesecu('avgust');
-  const cenaSeptembar = await fetchGetCenaSvihNalogaPoMesecu('septembar');
-  const cenaOktobar = await fetchGetCenaSvihNalogaPoMesecu('oktobar');
-  const cenaNovembar = await fetchGetCenaSvihNalogaPoMesecu('novembar');
-  const cenaDecembar = await fetchGetCenaSvihNalogaPoMesecu('decembar');
 
 
   let data = [

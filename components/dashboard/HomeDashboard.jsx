@@ -9,11 +9,14 @@ import BeleskeContainer from "../beleske/BeleskeContainer"
 import BeleskaNovaForma from "../../components/forms/BeleskaNovaForma"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
+import { use } from 'react'
 
 
 function HomeDashboard({data,mesec,brojNalogaZaOvajMesec,brojNeUradjenihNalogaZaMesec,brojKabinaNalogaPoMesecu,cenaNalogaZaMesec, beleskePodaci}) {
     const [activeLink, setActiveLink] = useState(0);
     const [activeDashboard, setActiveDashboard] = useState("Kontrolna tabla")
+
+    //const beleskeData = use(beleskePodaci)
 
     const linksMenu = [
       {icon: <LayoutDashboard size={19} />, label: 'Kontrolna tabla'},

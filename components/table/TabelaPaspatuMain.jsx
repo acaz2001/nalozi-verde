@@ -30,14 +30,13 @@ import { use } from 'react'
 
 
 function TabelaPaspatuMain({podaci}) {
-    const podaciTabele = use(podaci);
 
 
   const router = useRouter();
   
-  const izabraniIdTabele = podaciTabele.map((el,index) => podaciTabele[index]);
+  const izabraniIdTabele = podaci.map((el,index) => podaci[index]);
   
-  const podaci2 = _.chunk(podaciTabele, 4);
+  const podaci2 = _.chunk(podaci, 4);
 
   const [data,setData] = useState(izabraniIdTabele[0]);
   const [promeniStanje, setPromeniStanje] = useState(false)
@@ -46,7 +45,7 @@ function TabelaPaspatuMain({podaci}) {
   const [draggingItem, setDraggingItem] = useState(null); // storing the dragged item as an index
   const [newItemName, setNewItemName] = useState('')
   const [newItemImage, setNewItemImage] = useState('')
-  const ref = useRef(podaciTabele)
+  const ref = useRef(podaci)
   
   console.log("podaci2", data)
   console.log('ref',ref.current);
@@ -56,14 +55,14 @@ function TabelaPaspatuMain({podaci}) {
   
   
 
-  const handleUpdateProizvodaTabela = async(id,data) => {
-    await updatePoljeZaPaspatuTabela(id,data);
-  }
+  // const handleUpdateProizvodaTabela = async(id,data) => {
+  //   await updatePoljeZaPaspatuTabela(id,data);
+  // }
   
 
   const handlePromene = function(index) {
     setPromeniStanje((prev) => !prev)
-    const id = podaciTabele.find((el) => el._id === index)
+    const id = podaci.find((el) => el._id === index)
     setData(id);
     // setWatchIndex(index)
   }
