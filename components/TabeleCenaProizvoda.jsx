@@ -12,17 +12,22 @@ import { Button } from './ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip'
 import { cn } from 'cn'
 import { useSearchParams } from 'next/navigation'
+import {use} from "react"
 
 
 function TabeleCenaProizvoda({tabelaPodaci, tabelaLajsne, tabelePaspatu}) {
     const searchParams = useSearchParams()
     const [aktivnaTabela, setAktivnaTabela] = useState("proizvodi")
 
+    const podaciProizvodi = use(tabelaPodaci);
+    const podaciLajsne = use(tabelaLajsne);
+    const podaciPaspatu = use(tabelePaspatu);
+
     const renderContent = function() {
         switch(aktivnaTabela) {
             case "proizvodi" : return (
                 <>
-                    <TabelaCenaMain podaci={tabelaPodaci}/>
+                    <TabelaCenaMain podaci={podaciProizvodi}/>
                     <FormProviderTabelaNapraviKolonu>
                         <NovaTabela />
                     </FormProviderTabelaNapraviKolonu>
@@ -30,14 +35,14 @@ function TabeleCenaProizvoda({tabelaPodaci, tabelaLajsne, tabelePaspatu}) {
                     )
             case "ramovi" : return (
                 <>
-                    <TabelaLajsneMain podaci={tabelaLajsne}/>
+                    <TabelaLajsneMain podaci={podaciLajsne}/>
                     <NovaLajsna />
                 </>
             )
             case "paspatu" : return (
                 <>
                     <Suspense fallback={"Loading"}>
-                        <TabelaPaspatuMain podaci={tabelePaspatu}/>
+                        <TabelaPaspatuMain podaci={podaciPaspatu}/>
                     </Suspense>
                     <PaspatuNovaForma />
                 </>

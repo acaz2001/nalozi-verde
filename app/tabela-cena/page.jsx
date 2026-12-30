@@ -1,7 +1,10 @@
 import React from 'react'
 import {getProizvodiZaTabele} from "../../actions/tabela/action"
 import {getTabelaLajsne} from "../../actions/tabela/action.lajsne"
+import {getTabelaPaspatu} from "../../actions/tabela/action.paspatu"
 import TabeleCenaProizvoda from "../../components/TabeleCenaProizvoda"
+
+
 
 async function handleProizvodiZaTabele() {
   const res = await getProizvodiZaTabele();
@@ -13,16 +16,16 @@ async function handleGetTabelaLajsne() {
   return res.json() || [];
 }
 
-async function paspatuTabela () {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_DOMAIN}api/tabela-cena/tabela-paspatu`, {method:"GET"});
-  return res.json();
+async function paspatuTabela() {
+  const res = await getTabelaPaspatu();
+  return res.json() || [];
 }
 
 
 
 async function TabelaCenaPage() {
-  const tabelaPodaci = await handleProizvodiZaTabele();
-  const tabelaLajsne = await handleGetTabelaLajsne();
+  const tabelaPodaci =  handleProizvodiZaTabele();
+  const tabelaLajsne =  handleGetTabelaLajsne();
   const tabelePaspatu = paspatuTabela();
   // const update = await handleProizvodiZaTabele();
 
